@@ -1,0 +1,3053 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEUME*Treasure 2026 年度报告生成器</title>
+
+  <!-- Google Fonts: Inter Tight & Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            snow: '#F5F5F7',
+            mist: '#EBEBEF',
+            ink: '#1D1D1F',
+            muted: '#6E6E73',
+            sapphire: '#0071E3',
+            obsidian: '#111113',
+          },
+          fontFamily: {
+            sans: ['"Inter Tight"', '"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          borderRadius: {
+            card: '22px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-snow: #F5F5F7;
+      --surface-white: #FFFFFF;
+      --ink-primary: #1D1D1F;
+      --ink-secondary: #6E6E73;
+      --hairline: rgba(0, 0, 0, 0.06);
+      --hairline-strong: rgba(0, 0, 0, 0.12);
+      --sapphire: #0071E3;
+      --obsidian: #111113;
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-snow);
+      color: var(--ink-primary);
+      font-family: 'Inter Tight', 'Noto Sans SC', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background-color: var(--bg-snow);
+    }
+
+    .hairline {
+      border: 1px solid var(--hairline);
+    }
+
+    .display-hero {
+      font-size: clamp(2.8rem, 7.6vw, 6.2rem);
+      letter-spacing: -0.04em;
+      line-height: 0.94;
+      font-weight: 600;
+    }
+
+    /* -------------------------------------------------------
+       3D VORTEX STAGE & PHYSICAL ALBUM + SPINNING CD DISC
+    ------------------------------------------------------- */
+    #vortex-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(390px, 56vh, 540px);
+      border-radius: 26px;
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EFEFF3 70%, #E8E8EE 100%);
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+      perspective: 1400px;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .vortex-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.032) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+    }
+
+    .vortex-item {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: clamp(134px, 14.5vw, 178px);
+      height: clamp(106px, 11.4vw, 140px);
+      margin-top: calc(clamp(106px, 11.4vw, 140px) / -2);
+      margin-left: calc(clamp(134px, 14.5vw, 178px) / -2);
+      cursor: pointer;
+      will-change: transform, opacity;
+      transform-style: preserve-3d;
+    }
+
+    .album-pack {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      transition: transform 0.35s var(--ease-expo);
+    }
+
+    .vortex-item:hover .album-pack {
+      transform: scale(1.07);
+    }
+
+    .cd-disc {
+      position: absolute;
+      right: 2%;
+      top: 50%;
+      width: 72%;
+      aspect-ratio: 1 / 1;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center,
+          transparent 0% 14%,
+          rgba(255, 255, 255, 0.85) 14.5% 17%,
+          rgba(200, 205, 215, 0.72) 17.5% 26%,
+          rgba(255, 255, 255, 0.4) 26.5% 27.5%,
+          transparent 28%
+        ),
+        repeating-radial-gradient(circle at center,
+          rgba(255,255,255,0.06) 0px,
+          rgba(255,255,255,0.06) 1px,
+          rgba(0,0,0,0.03) 2px,
+          transparent 3px
+        ),
+        conic-gradient(
+          from 0deg,
+          #e4e7ec 0deg,
+          #c4f1ff 38deg,
+          #f8d5ff 78deg,
+          #ffffff 112deg,
+          #d2ffe6 155deg,
+          #b8dcff 198deg,
+          #ffe0d6 245deg,
+          #ffffff 285deg,
+          #d8d2ff 325deg,
+          #e4e7ec 360deg
+        );
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.8),
+        inset 0 0 8px rgba(0, 0, 0, 0.12),
+        0 8px 18px rgba(0, 0, 0, 0.14);
+      animation: cdSpin 9s linear infinite;
+      transition: right 0.35s var(--ease-expo);
+    }
+
+    .vortex-item:hover .cd-disc {
+      right: -4%;
+    }
+
+    .cd-disc::after {
+      content: '';
+      position: absolute;
+      inset: 38%;
+      border-radius: 50%;
+      background: rgba(245, 245, 247, 0.92);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.18);
+    }
+
+    @keyframes cdSpin {
+      from { transform: translateY(-50%) rotate(0deg); }
+      to   { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    .album-sleeve {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 7px 10px 10px 7px;
+      overflow: hidden;
+      background: #111113;
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.18),
+        0 3px 8px rgba(0, 0, 0, 0.10),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .album-sleeve img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .album-sleeve::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 9px;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(0, 0, 0, 0.22) 35%,
+        rgba(255, 255, 255, 0.28) 65%,
+        rgba(0, 0, 0, 0.08) 100%
+      );
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .album-sleeve::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.26) 0%,
+        rgba(255, 255, 255, 0.04) 38%,
+        transparent 45%,
+        rgba(0, 0, 0, 0.08) 100%
+      );
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .vortex-badge {
+      position: absolute;
+      left: 50%;
+      bottom: -24px;
+      transform: translateX(-50%) translateY(4px);
+      white-space: nowrap;
+      padding: 2px 9px;
+      border-radius: 9999px;
+      background: rgba(17, 17, 19, 0.88);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.25s var(--ease-expo);
+    }
+
+    .vortex-item:hover .vortex-badge {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* -------------------------------------------------------
+       MINI PHYSICAL ALBUM + CD (FORM & POSTER)
+    ------------------------------------------------------- */
+    .mini-album-wrap {
+      position: relative;
+      width: 78px;
+      height: 62px;
+      flex-shrink: 0;
+    }
+
+    .mini-cd {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      width: 46px;
+      height: 46px;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, transparent 0 18%, rgba(255,255,255,0.85) 19% 25%, transparent 26%),
+        conic-gradient(#e4e7ec, #c4f1ff, #f8d5ff, #ffffff, #d2ffe6, #b8dcff, #ffe0d6, #e4e7ec);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.8), 0 3px 8px rgba(0,0,0,0.12);
+      animation: cdSpin 12s linear infinite;
+    }
+
+    .mini-cd::after {
+      content: '';
+      position: absolute;
+      inset: 36%;
+      border-radius: 50%;
+      background: #F5F5F7;
+      border: 1.5px solid #FFFFFF;
+    }
+
+    .mini-sleeve {
+      position: relative;
+      z-index: 2;
+      width: 62px;
+      height: 62px;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.14);
+    }
+
+    .mini-sleeve img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* -------------------------------------------------------
+       INTERACTIVE PILLS, TABS & MODALS
+    ------------------------------------------------------- */
+    .pill-choice {
+      border-radius: 9999px;
+      border: 1px solid var(--hairline-strong);
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      transition: all 0.22s var(--ease-expo);
+      cursor: pointer;
+    }
+
+    .pill-choice:hover {
+      border-color: rgba(0, 0, 0, 0.3);
+    }
+
+    .pill-choice.selected {
+      background: var(--obsidian);
+      color: #FFFFFF;
+      border-color: var(--obsidian);
+    }
+
+    .pill-choice.selected-blue {
+      background: var(--sapphire);
+      color: #FFFFFF;
+      border-color: var(--sapphire);
+    }
+
+    .tour-tab {
+      border-radius: 9999px;
+      transition: all 0.22s var(--ease-expo);
+    }
+
+    .tour-tab.active {
+      background: var(--obsidian);
+      color: #FFFFFF;
+    }
+
+    .album-radio-card {
+      border: 1.5px solid var(--hairline);
+      transition: all 0.25s var(--ease-expo);
+    }
+
+    .album-radio-card:hover {
+      border-color: rgba(0, 0, 0, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .album-radio-card.selected {
+      border-color: var(--sapphire);
+      background: rgba(0, 113, 227, 0.035);
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-panel {
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.35s var(--ease-expo);
+    }
+
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* -------------------------------------------------------
+       INDUSTRIAL ARCHIVAL PRINTER (BRAUN / TEENAGE ENG STYLE)
+    ------------------------------------------------------- */
+    .printer-shell {
+      position: relative;
+      z-index: 20;
+      max-width: 748px;
+      margin: 0 auto;
+      border-radius: 28px 28px 18px 18px;
+      background: linear-gradient(180deg, #FBFBFD 0%, #EFEFF3 54%, #E3E3E9 100%);
+      border: 1px solid rgba(0, 0, 0, 0.10);
+      box-shadow:
+        0 26px 52px rgba(0, 0, 0, 0.10),
+        0 3px 8px rgba(0, 0, 0, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.04);
+      padding: 20px 24px 16px;
+    }
+
+    .printer-shell.printing {
+      animation: printerHum 0.12s ease-in-out infinite;
+    }
+
+    @keyframes printerHum {
+      0%, 100% { transform: translate(0px, 0px); }
+      25% { transform: translate(0.4px, 0.7px); }
+      75% { transform: translate(-0.4px, 0.5px); }
+    }
+
+    /* Cooling Vent Grille */
+    .printer-vents {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .printer-vents span {
+      width: 3px;
+      height: 16px;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.14);
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    /* Dot-Matrix LCD Screen */
+    .printer-lcd {
+      background: #101317;
+      border-radius: 12px;
+      padding: 9px 14px;
+      border: 1px solid rgba(0, 0, 0, 0.4);
+      box-shadow:
+        inset 0 2px 8px rgba(0, 0, 0, 0.9),
+        0 1px 0 rgba(255, 255, 255, 0.85);
+      background-image: radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+      background-size: 4px 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .printer-led {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.8), inset 0 1px 2px rgba(255,255,255,0.6);
+      transition: all 0.25s ease;
+    }
+
+    .printer-led.busy {
+      background: #F59E0B;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.95);
+      animation: ledPulse 0.35s ease-in-out infinite alternate;
+    }
+
+    @keyframes ledPulse {
+      from { opacity: 0.45; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* Hardware Tactile Buttons on Printer */
+    .hw-btn {
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #ECECF0 100%);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: all 0.15s ease;
+    }
+
+    .hw-btn:hover {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E3E3E8 100%);
+    }
+
+    .hw-btn:active {
+      transform: translateY(1px);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Paper Exit Slot with Shadow Lip */
+    .printer-slot {
+      position: relative;
+      height: 18px;
+      margin: 16px 4px 0;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #09090B 0%, #1F1F24 72%, #2E2E35 100%);
+      box-shadow:
+        inset 0 5px 10px rgba(0, 0, 0, 0.9),
+        0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    /* Paper Chute & Eject Animation */
+    .paper-chute {
+      position: relative;
+      z-index: 10;
+      max-width: 696px;
+      margin: -11px auto 0;
+      padding: 0 6px 32px;
+      overflow: hidden;
+    }
+
+    /* Top press shadow cast by the printer lip onto the emerging paper */
+    .paper-chute::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 6px;
+      right: 6px;
+      height: 22px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.06) 55%, transparent 100%);
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    .paper-sheet {
+      position: relative;
+      transform: translateY(-104%);
+      opacity: 0.96;
+      transition: transform 2.35s cubic-bezier(0.20, 0.85, 0.30, 1), opacity 0.3s ease;
+      will-change: transform;
+    }
+
+    .paper-sheet.ejected {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+
+    .paper-sheet.instant-reset {
+      transition: none !important;
+      transform: translateY(-104%) !important;
+    }
+
+    /* Serrated Tear-Off Edge at top of paper */
+    .tear-edge-light {
+      height: 10px;
+      width: 100%;
+      background-image: linear-gradient(135deg, transparent 50%, #FFFFFF 50%), linear-gradient(225deg, transparent 50%, #FFFFFF 50%);
+      background-size: 14px 10px;
+      background-repeat: repeat-x;
+    }
+
+    .tear-edge-dark {
+      height: 10px;
+      width: 100%;
+      background-image: linear-gradient(135deg, transparent 50%, #111113 50%), linear-gradient(225deg, transparent 50%, #111113 50%);
+      background-size: 14px 10px;
+      background-repeat: repeat-x;
+    }
+
+    .holo-ribbon {
+      height: 6px;
+      width: 100%;
+      background: linear-gradient(90deg, #0071E3, #38BDF8, #A855F7, #EC4899, #F59E0B, #38BDF8, #0071E3);
+    }
+
+    .poster-dot-bg-light {
+      background-image: radial-gradient(rgba(0, 0, 0, 0.055) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .poster-dot-bg-dark {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .swiss-barcode {
+      height: 18px;
+      width: 84px;
+      background: repeating-linear-gradient(
+        90deg,
+        currentColor 0px, currentColor 2px,
+        transparent 2px, transparent 4px,
+        currentColor 4px, currentColor 5px,
+        transparent 5px, transparent 8px,
+        currentColor 8px, currentColor 11px,
+        transparent 11px, transparent 13px
+      );
+      opacity: 0.72;
+    }
+
+    .verified-stamp {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1.5px dashed currentColor;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-11deg);
+      opacity: 0.85;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s var(--ease-expo);
+      z-index: 90;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-snow text-ink selection:bg-obsidian selection:text-white">
+
+  <!-- ========================================================= -->
+  <!-- FLOATING MINIMAL NAVIGATION BAR                           -->
+  <!-- ========================================================= -->
+  <header class="fixed top-4 inset-x-0 z-40 px-4 flex justify-center pointer-events-none">
+    <nav class="pointer-events-auto flex items-center justify-between gap-3 px-3.5 sm:px-5 py-2 rounded-full bg-white/85 backdrop-blur-xl border border-black/[0.06] shadow-[0_4px_24px_rgba(0,0,0,0.04)] max-w-5xl w-full">
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-6 h-6 rounded-full bg-obsidian text-white flex items-center justify-center shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 22 9 12 22 2 9 12 2"></polygon>
+            <polyline points="2 9 22 9"></polyline>
+          </svg>
+        </span>
+        <span class="text-sm font-semibold tracking-tight text-ink truncate">TEUME*Treasure</span>
+        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-snow border border-black/[0.06] text-[11px] font-medium text-muted">
+          2026 年度报告
+        </span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-2.5 text-xs text-muted">
+        <span>填写进度</span>
+        <div class="w-24 h-1.5 rounded-full bg-mist overflow-hidden">
+          <div id="nav-progress-bar" class="h-full bg-sapphire rounded-full transition-all duration-300" style="width: 15%;"></div>
+        </div>
+        <span id="nav-progress-text" class="tabular-nums font-medium text-ink">15%</span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="open-upload-btn" type="button" class="px-3 sm:px-3.5 py-1.5 rounded-full bg-snow hover:bg-mist border border-black/[0.06] text-xs font-medium text-ink transition-colors">
+          上传本地专辑图
+        </button>
+        <button id="quick-generate-btn" type="button" class="px-3.5 sm:px-4 py-1.5 rounded-full bg-obsidian hover:bg-black text-xs font-medium text-white transition-colors">
+          直接生成报告
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN CONTAINER                                            -->
+  <!-- ========================================================= -->
+  <main id="top" class="pt-24 sm:pt-28 pb-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+
+    <!-- ======================================================= -->
+    <!-- HERO SECTION: IMMEDIATE 3D PHYSICAL ALBUM + CD VORTEX   -->
+    <!-- ======================================================= -->
+    <section class="pt-2 sm:pt-4">
+      <div id="vortex-stage" aria-label="TREASURE 实体专辑与CD旋涡动效">
+        <div class="vortex-grid-bg"></div>
+
+        <div class="absolute top-4 left-4 z-20 flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 backdrop-blur-md border border-black/[0.06] text-[11px] font-medium text-ink pointer-events-none">
+          <span class="w-1.5 h-1.5 rounded-full bg-sapphire"></span>
+          <span>2026 ANNUAL ARCHIVE · 9 ALBUMS</span>
+        </div>
+
+        <div class="absolute bottom-4 right-4 z-20 hidden sm:flex items-center px-3 py-1 rounded-full bg-white/80 backdrop-blur-md border border-black/[0.06] text-[11px] text-muted pointer-events-none">
+          移动鼠标感受 3D 视差 · 点击实体专辑设为年度最爱
+        </div>
+      </div>
+
+      <div class="mt-8 sm:mt-10 text-center flex flex-col items-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white hairline text-xs font-medium text-ink mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-sapphire"></span>
+          <span>2026 年度报告</span>
+          <span class="text-black/20">/</span>
+          <span class="text-muted">FOR ALL TEUME</span>
+        </div>
+
+        <h1 class="display-hero text-ink">TEUME*Treasure</h1>
+
+        <p class="mt-4 text-sm sm:text-base text-muted max-w-xl leading-relaxed">
+          记录 2026 年你与 TREASURE 的每一次心跳——从循环播放的实体专辑、跨越城市的线下蓝海、新接回家的 TRUZ 盒孙到最爱 T-MAP 特辑，用专属档案打印机印出你的年度报告。
+        </p>
+
+        <a href="#form-start" class="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-obsidian hover:bg-black text-white text-sm font-medium transition-all hover:-translate-y-0.5 shadow-sm">
+          <span>开始填写我的 2026 追星档案</span>
+          <span>↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- INTERACTIVE 7-STEP TEUME FORM                           -->
+    <!-- ======================================================= -->
+    <div id="form-start" class="mt-16 sm:mt-20 space-y-6">
+
+      <!-- ===================================================== -->
+      <!-- STEP 01: TEUME 身份与本命档案                          -->
+      <!-- ===================================================== -->
+      <section class="bg-white rounded-card hairline p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="text-xs font-semibold tracking-wider text-sapphire uppercase">Step 01 / 07</div>
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink mt-0.5">TEUME 身份与本命档案</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-snow hairline text-xs text-muted">基础档案</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="input-nickname" class="block text-xs font-medium text-muted mb-2">你的 TEUME 昵称</label>
+            <input id="input-nickname" type="text" maxlength="24" placeholder="例如：一颗闪耀的蓝宝石" class="w-full px-4 py-2.5 rounded-2xl bg-snow border border-black/[0.08] text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-sapphire focus:bg-white transition-colors" />
+          </div>
+          <div>
+            <label for="select-stan-year" class="block text-xs font-medium text-muted mb-2">入坑年份</label>
+            <select id="select-stan-year" class="w-full px-4 py-2.5 rounded-2xl bg-snow border border-black/[0.08] text-sm text-ink focus:outline-none focus:border-sapphire focus:bg-white transition-colors">
+              <option value="2018 宝石盒时期">2018 宝石盒时期（YG Treasure Box）</option>
+              <option value="2020 出道元年" selected>2020 出道元年（THE FIRST STEP）</option>
+              <option value="2021 陪伴成长">2021 陪伴成长</option>
+              <option value="2022 直进时期">2022 直进时期（JIKJIN / HELLO）</option>
+              <option value="2023 重启时期">2023 重启时期（REBOOT）</option>
+              <option value="2024 KING KONG 时期">2024 KING KONG / LAST NIGHT 时期</option>
+              <option value="2025 LOVE PULSE 时期">2025 Pleasure / LOVE PULSE 时期</option>
+              <option value="2026 全新入坑">2026 全新入坑（NEW WAV / SHOCK）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Bias Members -->
+        <div class="mt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <label class="text-xs font-medium text-muted">你的本命成员（可多选，或一键选 OT10）</label>
+            <button id="ot10-btn" type="button" class="pill-choice px-3.5 py-1 text-xs font-semibold">
+              ✦ 全员团粉 OT10
+            </button>
+          </div>
+          <div id="members-grid" class="flex flex-wrap gap-2">
+            <!-- 10 Members injected via JS -->
+          </div>
+        </div>
+
+        <!-- Personas -->
+        <div class="mt-6">
+          <label class="block text-xs font-medium text-muted mb-2.5">2026 追星人设标签（可多选）</label>
+          <div id="personas-grid" class="flex flex-wrap gap-2">
+            <!-- Personas injected via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- STEP 02: 2026 年度专辑 & 单曲循环                      -->
+      <!-- ===================================================== -->
+      <section class="bg-white rounded-card hairline p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="text-xs font-semibold tracking-wider text-sapphire uppercase">Step 02 / 07</div>
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink mt-0.5">2026 年度专辑 & 单曲循环</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-snow hairline text-xs text-muted">音乐记忆</span>
+        </div>
+
+        <!-- 9 Album Visual Selector -->
+        <div>
+          <label class="block text-xs font-medium text-muted mb-3">选出你的 2026 年度最爱专辑（单选）</label>
+          <div id="album-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- 9 Album Cards injected via JS -->
+          </div>
+        </div>
+
+        <!-- Top Looped Song -->
+        <div class="mt-6 pt-6 border-t border-black/[0.06]">
+          <label class="block text-xs font-medium text-muted mb-2.5">2026 单曲循环最多的一首歌</label>
+          <div id="song-pills" class="flex flex-wrap gap-2">
+            <!-- Quick Songs + Custom Song Pill injected via JS -->
+          </div>
+          <div id="custom-song-wrap" class="hidden mt-3">
+            <input id="input-song" type="text" maxlength="40" placeholder="输入你 2026 循环最多的 TREASURE 歌曲名..." class="w-full sm:w-96 px-4 py-2.5 rounded-2xl bg-snow border border-sapphire/50 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-sapphire focus:bg-white transition-colors" />
+          </div>
+        </div>
+
+        <!-- Physical Album Count -->
+        <div class="mt-6 pt-6 border-t border-black/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-medium text-ink">2026 年共入手实体专辑数量</div>
+            <div class="text-xs text-muted">包含所有版本、电子专或周边附带专辑</div>
+          </div>
+          <div class="inline-flex items-center gap-3 px-2 py-1.5 rounded-full bg-snow hairline self-start sm:self-auto">
+            <button id="album-count-minus" type="button" class="w-8 h-8 rounded-full bg-white hairline hover:bg-mist flex items-center justify-center text-sm font-semibold text-ink">−</button>
+            <span id="album-count-val" class="w-10 text-center text-sm font-semibold tabular-nums text-ink">2 张</span>
+            <button id="album-count-plus" type="button" class="w-8 h-8 rounded-full bg-white hairline hover:bg-mist flex items-center justify-center text-sm font-semibold text-ink">+</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- STEP 03: 2026 完整线下足迹（2026.01.01 – 12.25）       -->
+      <!-- ===================================================== -->
+      <section class="bg-white rounded-card hairline p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <div class="text-xs font-semibold tracking-wider text-sapphire uppercase">Step 03 / 07</div>
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink mt-0.5">2026 线下巡演与舞台足迹</h2>
+            <p class="text-xs text-muted mt-1">完整收录 2026.01.01 – 2026.12.25（含日本 7 城 Fancon 及 12.25 SBS 歌谣大战 30 周年）</p>
+          </div>
+          <span id="offline-summary-badge" class="self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-snow hairline text-xs font-medium text-ink tabular-nums">
+            已解锁 0 场线下
+          </span>
+        </div>
+
+        <!-- Cloud Stan Toggle -->
+        <label class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-snow border border-black/[0.06] cursor-pointer hover:border-black/15 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-white hairline flex items-center justify-center text-base">☁️</span>
+            <div>
+              <div class="text-sm font-medium text-ink">全程云追星（今年没去线下，但线上全程陪伴）</div>
+              <div class="text-xs text-muted">开启后自动隐藏线下场次，在年度报告中为你颁发「云端守望者」勋章</div>
+            </div>
+          </div>
+          <input id="toggle-cloud-stan" type="checkbox" class="w-5 h-5 accent-sapphire rounded cursor-pointer" />
+        </label>
+
+        <!-- Offline Events Tabs & Country Grouped Capsules -->
+        <div id="offline-events-container" class="mt-5">
+          <div class="flex flex-wrap gap-2 mb-4">
+            <button type="button" data-tour-tab="pulseon" class="tour-tab active px-4 py-2 text-xs font-medium bg-snow">
+              PULSE ON 巡演 <span data-tab-count="pulseon" class="opacity-75"></span>
+            </button>
+            <button type="button" data-tour-tab="newwav" class="tour-tab px-4 py-2 text-xs font-medium bg-snow text-muted">
+              NEW WAV Fancon <span data-tab-count="newwav" class="opacity-75"></span>
+            </button>
+            <button type="button" data-tour-tab="festivals" class="tour-tab px-4 py-2 text-xs font-medium bg-snow text-muted">
+              拼盘 / 颁奖礼 / 年末舞台 <span data-tab-count="festivals" class="opacity-75"></span>
+            </button>
+          </div>
+
+          <div id="tour-panels">
+            <!-- Country grouped capsules injected via JS -->
+          </div>
+
+          <div class="mt-4">
+            <label for="input-custom-offline" class="block text-xs font-medium text-muted mb-2">其他线下活动补充（如签售会、快闪店、生日应援等，选填）</label>
+            <input id="input-custom-offline" type="text" maxlength="60" placeholder="例如：上海快闪店、首尔线下签售..." class="w-full px-4 py-2.5 rounded-2xl bg-snow border border-black/[0.08] text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-sapphire focus:bg-white transition-colors" />
+          </div>
+        </div>
+
+        <!-- Memorable Moment -->
+        <div class="mt-5 pt-5 border-t border-black/[0.06]">
+          <label id="moment-label" for="input-moment" class="block text-xs font-medium text-muted mb-2">今年最有意思 / 最难忘的线下瞬间</label>
+          <textarea id="input-moment" rows="2" maxlength="100" placeholder="例如：在京瓷巨蛋跟着全场一起喊应援，或者安可时成员走到眼前比心..." class="w-full px-4 py-3 rounded-2xl bg-snow border border-black/[0.08] text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-sapphire focus:bg-white transition-colors resize-none"></textarea>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- STEP 04: TRUZ 盒孙收藏柜                               -->
+      <!-- ===================================================== -->
+      <section class="bg-white rounded-card hairline p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="text-xs font-semibold tracking-wider text-sapphire uppercase">Step 04 / 07</div>
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink mt-0.5">2026 盒孙（TRUZ）收藏柜</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-snow hairline text-xs text-muted">TRUZ 周边</span>
+        </div>
+
+        <label class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-snow border border-black/[0.06] cursor-pointer hover:border-black/15 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-white hairline flex items-center justify-center text-base">🧸</span>
+            <div>
+              <div class="text-sm font-medium text-ink">今年暂未入手 TRUZ（纯云吸盒孙）</div>
+              <div class="text-xs text-muted">勾选后跳过 TRUZ 收集明细</div>
+            </div>
+          </div>
+          <input id="toggle-no-truz" type="checkbox" class="w-5 h-5 accent-sapphire rounded cursor-pointer" />
+        </label>
+
+        <div id="truz-content-container" class="mt-5 space-y-6">
+          <!-- 10 TRUZ Characters (SOM after HIKUN, before RURU) -->
+          <div>
+            <label class="block text-xs font-medium text-muted mb-2.5">今年接回家的 TRUZ 角色（可多选）</label>
+            <div id="truz-chars-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <!-- 10 TRUZ Characters injected via JS -->
+            </div>
+          </div>
+
+          <!-- 9 TRUZ Series with Quantity Controls -->
+          <div>
+            <label class="block text-xs font-medium text-muted mb-2.5">2026 购入的 TRUZ 系列（点击勾选并可调整数量）</label>
+            <div id="truz-series-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              <!-- 9 Series Cards injected via JS -->
+            </div>
+
+            <!-- Live Breakdown & Total Bar -->
+            <div class="mt-4 p-4 rounded-2xl bg-snow border border-black/[0.06]">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-black/[0.06]">
+                <span class="text-xs font-semibold text-ink">已入手系列明细清单</span>
+                <span class="text-xs font-semibold text-sapphire tabular-nums">
+                  已收集系列 <span id="truz-series-count">0</span> / 9 · 总计 <span id="truz-total-qty">0</span> 件/只
+                </span>
+              </div>
+              <div id="truz-breakdown-list" class="mt-2.5 flex flex-wrap gap-1.5 text-xs text-muted">
+                <span>点击上方任意系列卡片即可拉出明细并自动总计</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional TRUZ Note -->
+          <div>
+            <label for="input-truz-note" class="block text-xs font-medium text-muted mb-2">最喜欢的盒孙单品备注（选填）</label>
+            <input id="input-truz-note" type="text" maxlength="50" placeholder="例如：终于收到了绝版日二娃，每天挂在包上带出门..." class="w-full px-4 py-2.5 rounded-2xl bg-snow border border-black/[0.08] text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-sapphire focus:bg-white transition-colors" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- STEP 05: 年度最爱物料 & 追盒名场面 + 拆专手气人设      -->
+      <!-- ===================================================== -->
+      <section class="bg-white rounded-card hairline p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="text-xs font-semibold tracking-wider text-sapphire uppercase">Step 05 / 07</div>
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink mt-0.5">年度最爱物料 & 拆专手气人设</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-snow hairline text-xs text-muted">专属认证</span>
+        </div>
+
+        <!-- Dimension 1: Favorite Content & Happy Moment -->
+        <div class="pb-6 border-b border-black/[0.06]">
+          <label class="block text-xs font-medium text-muted mb-2.5">2026 年度最爱物料 & 追盒名场面（可多选）</label>
+          <div id="content-chips-grid" class="flex flex-wrap gap-2">
+            <!-- Injected via JS -->
+          </div>
+          <div class="mt-4">
+            <label for="input-happy-moment" class="block text-xs font-medium text-muted mb-2">用一个瞬间概括你 2026 年最快乐的追盒时刻（选填）</label>
+            <input id="input-happy-moment" type="text" maxlength="60" placeholder="例如：深夜刷到成员突袭直播，笑着笑着就天亮了..." class="w-full px-4 py-2.5 rounded-2xl bg-snow border border-black/[0.08] text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-sapphire focus:bg-white transition-colors" />
+          </div>
+        </div>
+
+        <!-- Dimension 2: Pull Luck & Merch Persona -->
+        <div class="pt-6">
+          <label class="block text-xs font-medium text-muted mb-3">2026 拆专手气 & 周边人设认证（单选）</label>
+          <div id="luck-persona-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            <!-- 5 Persona Cards injected via JS -->
+          </div>
+          <div class="mt-4">
+            <label for="input-best-merch" class="block text-xs font-medium text-muted mb-2">2026 最得意的一张小卡 / 战利品（选填）</label>
+            <input id="input-best-merch" type="text" maxlength="50" placeholder="例如：某某特典卡、签售卡、绝版日二娃、亲签拍立得..." class="w-full px-4 py-2.5 rounded-2xl bg-snow border border-black/[0.08] text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-sapphire focus:bg-white transition-colors" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- STEP 06: 2026 年度最爱 TREASURE MAP 特辑（新增）       -->
+      <!-- ===================================================== -->
+      <section class="bg-white rounded-card hairline p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <div class="text-xs font-semibold tracking-wider text-sapphire uppercase">Step 06 / 07</div>
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink mt-0.5">2026 年度最爱 TREASURE MAP 特辑</h2>
+            <p class="text-xs text-muted mt-1">完整收录 2026.01.01 – 2026.12.25 播出的全部 17 期（EP.77 – EP.93），选出你心中的年度最佳</p>
+          </div>
+          <span id="tmap-selected-badge" class="self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-snow hairline text-xs font-medium text-ink">
+            未选择
+          </span>
+        </div>
+
+        <!-- Catch-up / Watch Later Toggle -->
+        <label class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-snow border border-black/[0.06] cursor-pointer hover:border-black/15 transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-white hairline flex items-center justify-center text-base">🎬</span>
+            <div>
+              <div class="text-sm font-medium text-ink">暂未补完 / 准备假期补档</div>
+              <div class="text-xs text-muted">勾选后跳过期数选择，并在海报中标注「2026 待补档宝藏清单」</div>
+            </div>
+          </div>
+          <input id="toggle-tmap-later" type="checkbox" class="w-5 h-5 accent-sapphire rounded cursor-pointer" />
+        </label>
+
+        <!-- Search Filter & 17 Episodes Grid -->
+        <div id="tmap-grid-wrap" class="mt-5">
+          <div class="mb-3.5 flex items-center gap-2">
+            <input id="tmap-search-input" type="text" placeholder="按期数或关键词快速筛选（如：EP.80、黑手党、露营、足球...）" class="w-full px-4 py-2.5 rounded-2xl bg-snow border border-black/[0.08] text-xs sm:text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-sapphire focus:bg-white transition-colors" />
+          </div>
+          <div id="tmap-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            <!-- 17 Episodes injected via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- STEP 07: 写给 2027 的寄语                              -->
+      <!-- ===================================================== -->
+      <section class="bg-white rounded-card hairline p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="text-xs font-semibold tracking-wider text-sapphire uppercase">Step 07 / 07</div>
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink mt-0.5">写给 TREASURE 与 2027 的寄语</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-snow hairline text-xs text-muted">最后一步</span>
+        </div>
+
+        <label for="input-message" class="block text-xs font-medium text-muted mb-2">2027 年想对 TREASURE 说的话</label>
+        <textarea id="input-message" rows="3" maxlength="140" placeholder="写下你想对 TREASURE 或 2027 年的自己说的一句话..." class="w-full px-4 py-3 rounded-2xl bg-snow border border-black/[0.08] text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-sapphire focus:bg-white transition-colors resize-none"></textarea>
+
+        <div class="mt-3 flex flex-wrap items-center gap-2">
+          <span class="text-xs text-muted">灵感一键填入：</span>
+          <button type="button" class="msg-preset pill-choice px-3 py-1 text-xs">2027 也要在更大的蓝色海洋里见面！</button>
+          <button type="button" class="msg-preset pill-choice px-3 py-1 text-xs">谢谢你们成为我 2026 最耀眼的宝石，健康快乐就好。</button>
+          <button type="button" class="msg-preset pill-choice px-3 py-1 text-xs">从宝石盒到 2027，永远站在你们这边，TEUME*Treasure Forever。</button>
+        </div>
+
+        <div class="mt-8 flex justify-center">
+          <button id="generate-report-btn" type="button" class="w-full sm:w-auto px-9 py-4 rounded-full bg-obsidian hover:bg-black text-white text-sm sm:text-base font-medium tracking-tight shadow-lg shadow-black/10 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+            <span>🖨️</span>
+            <span>生成我的 2026 年度报告 ✦</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- INDUSTRIAL ARCHIVAL PRINTER STAGE & EJECTED POSTER      -->
+    <!-- ======================================================= -->
+    <section id="poster-section" class="hidden mt-16 sm:mt-20">
+      <!-- TEUME-2026 ARCHIVAL PRINTER Chassis -->
+      <div id="printer-machine" class="printer-shell">
+        <!-- Top Row: Brand, Vents, LED & Dot-Matrix LCD -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div id="printer-led" class="printer-led"></div>
+            <div>
+              <div class="text-[11px] font-bold tracking-[0.16em] text-ink uppercase">TEUME-2026 ARCHIVAL PRINTER</div>
+              <div class="text-[10px] text-muted">SWISS THERMAL EDITION · 300 DPI</div>
+            </div>
+          </div>
+
+          <!-- Cooling Vent Grille -->
+          <div class="hidden sm:flex printer-vents" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <!-- Mini Dot-Matrix LCD Status Screen -->
+          <div class="printer-lcd flex items-center justify-between gap-3 min-w-[235px] flex-1 sm:flex-none">
+            <span id="printer-lcd-text" class="text-[11px] text-[#38BDF8] tracking-wider uppercase truncate">READY</span>
+            <span id="printer-lcd-pct" class="text-[11px] text-emerald-400 font-semibold tabular-nums">100%</span>
+          </div>
+        </div>
+
+        <!-- Hardware Shortcut Buttons Row -->
+        <div class="mt-4 pt-3.5 border-t border-black/[0.07] flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2">
+            <button id="reprint-btn" type="button" class="hw-btn px-3.5 py-1.5 text-[11px] font-semibold text-ink">
+              ↻ 重新打印
+            </button>
+            <button id="back-to-edit-btn" type="button" class="hw-btn px-3.5 py-1.5 text-[11px] font-medium text-muted hover:text-ink">
+              ✎ 返回修改
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="inline-flex p-0.5 rounded-full bg-black/[0.06] border border-black/[0.06]">
+              <button id="theme-light-btn" type="button" class="px-3 py-1 rounded-full text-[11px] font-medium bg-obsidian text-white transition-colors">
+                极简浅白
+              </button>
+              <button id="theme-dark-btn" type="button" class="px-3 py-1 rounded-full text-[11px] font-medium text-muted hover:text-ink transition-colors">
+                暗夜宝石
+              </button>
+            </div>
+            <button id="download-png-btn" type="button" class="px-4 py-1.5 rounded-full bg-sapphire hover:bg-[#0062C4] text-[11px] font-semibold text-white shadow-sm transition-colors">
+              导出高清 PNG ↓
+            </button>
+          </div>
+        </div>
+
+        <!-- Physical Paper Exit Slot -->
+        <div class="printer-slot"></div>
+      </div>
+
+      <!-- Paper Chute where Poster Smoothly Slides Out -->
+      <div class="paper-chute">
+        <div id="paper-sheet" class="paper-sheet">
+          <!-- Serrated Tear-Off Top Edge -->
+          <div id="poster-tear-edge" class="tear-edge-light"></div>
+          <!-- Upgraded Swiss Editorial Poster Card -->
+          <article id="poster-card" class="w-full rounded-b-[26px] overflow-hidden transition-colors duration-300 bg-white text-ink border-x border-b border-black/[0.08] shadow-[0_28px_64px_rgba(0,0,0,0.12)]">
+            <!-- Rendered dynamically via JS -->
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="mt-20 pt-8 border-t border-black/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+      <div>TEUME*Treasure · 2026 ANNUAL REPORT GENERATOR</div>
+      <div>2026.12.25 EDITION · BUILT FOR ALL TEUME</div>
+    </footer>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: ALBUM DETAIL & QUICK SET FAVORITE                -->
+  <!-- ========================================================= -->
+  <div id="album-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/35 backdrop-blur-sm" aria-hidden="true">
+    <div class="modal-panel bg-white rounded-card hairline max-w-md w-full p-6">
+      <div class="flex items-start justify-between">
+        <div>
+          <span id="modal-album-meta" class="text-[11px] font-medium text-muted uppercase tracking-wider">2026 · SINGLE</span>
+          <h3 id="modal-album-title" class="text-xl font-semibold tracking-tight text-ink mt-0.5">SHOCK</h3>
+        </div>
+        <button id="album-modal-close" type="button" class="w-8 h-8 rounded-full bg-snow hover:bg-mist flex items-center justify-center text-sm text-ink">✕</button>
+      </div>
+
+      <div class="mt-5 flex items-center justify-center py-4 rounded-2xl bg-snow hairline">
+        <div class="relative w-44 h-36 flex items-center">
+          <div class="cd-disc" style="right: 0; width: 120px; height: 120px;"></div>
+          <div class="album-sleeve" style="width: 136px; height: 136px;">
+            <img id="modal-album-img" src="" alt="Album" />
+          </div>
+        </div>
+      </div>
+
+      <p id="modal-album-desc" class="mt-4 text-xs text-muted leading-relaxed"></p>
+
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button id="modal-set-fav-btn" type="button" class="w-full py-2.5 rounded-full bg-obsidian hover:bg-black text-white text-xs font-medium transition-colors">
+          设为我的 2026 年度最爱专辑 ✦
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: LOCAL ALBUM COVER UPLOADER                       -->
+  <!-- ========================================================= -->
+  <div id="upload-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/35 backdrop-blur-sm" aria-hidden="true">
+    <div class="modal-panel bg-white rounded-card hairline max-w-2xl w-full max-h-[86vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-black/[0.06] flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-semibold text-ink">上传本地专辑封面图（可选）</h3>
+          <p class="text-xs text-muted mt-0.5">点击任意专辑替换为你本地的高清封面，3D Vortex 舞台与报告海报将实时同步。</p>
+        </div>
+        <button id="upload-modal-close" type="button" class="w-8 h-8 rounded-full bg-snow hover:bg-mist flex items-center justify-center text-sm">✕</button>
+      </div>
+
+      <div id="upload-slots" class="p-6 overflow-y-auto grid grid-cols-3 gap-3.5">
+        <!-- 9 Slots injected via JS -->
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-black/[0.06] bg-snow flex items-center justify-between">
+        <button id="reset-covers-btn" type="button" class="px-4 py-1.5 rounded-full bg-white hairline text-xs font-medium text-ink hover:bg-mist">
+          恢复内置高清封面
+        </button>
+        <button id="upload-done-btn" type="button" class="px-5 py-1.5 rounded-full bg-obsidian text-white text-xs font-medium">
+          完成
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="px-4 py-2.5 rounded-full bg-obsidian text-white text-xs font-medium shadow-lg">
+    已更新
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION SCRIPT                                        -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------
+         1. PROGRAMMATIC HIGH-RES CANVAS ALBUM ARTWORK (9 ALBUMS)
+      ------------------------------------------------------- */
+      function drawNoise(ctx, w, h, alpha) {
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const n = (Math.random() - 0.5) * 255 * alpha;
+          d[i] = Math.min(255, Math.max(0, d[i] + n));
+          d[i + 1] = Math.min(255, Math.max(0, d[i + 1] + n));
+          d[i + 2] = Math.min(255, Math.max(0, d[i + 2] + n));
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      function generateAlbumDataUrl(id) {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+
+        if (id === 'shock') {
+          ctx.fillStyle = '#DCDCDD';
+          ctx.fillRect(0, 0, 512, 512);
+          drawNoise(ctx, 512, 512, 0.28);
+          for (let i = 0; i < 420; i++) {
+            ctx.fillStyle = Math.random() > 0.5 ? 'rgba(20,20,22,0.18)' : 'rgba(255,255,255,0.35)';
+            ctx.fillRect(Math.random() * 512, Math.random() * 512, Math.random() * 4, Math.random() * 4);
+          }
+          ctx.fillStyle = '#18181A';
+          ctx.font = '700 22px "Inter Tight", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('TREASURE', 256, 168);
+
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.35)';
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = '#141416';
+          ctx.font = '900 118px "Inter Tight", sans-serif';
+          ctx.fillText('SHOCK', 256, 304);
+          ctx.restore();
+
+          ctx.strokeStyle = '#F5F5F7';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          const pts = [
+            [40,260],[120,260],[150,248],[175,274],[205,235],[235,288],[256,210],
+            [277,298],[305,236],[335,274],[365,248],[400,260],[472,260]
+          ];
+          pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+          ctx.stroke();
+        } else if (id === 'newwav') {
+          const g = ctx.createLinearGradient(0, 0, 512, 512);
+          g.addColorStop(0, '#CFCFD1');
+          g.addColorStop(0.5, '#C2C2C5');
+          g.addColorStop(1, '#B4B4B8');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 512, 512);
+          drawNoise(ctx, 512, 512, 0.22);
+          ctx.strokeStyle = 'rgba(0,0,0,0.06)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(18, 18, 476, 476);
+
+          ctx.fillStyle = '#18181A';
+          ctx.font = '700 17px "Inter Tight", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('TREASURE  4th  MINI  ALBUM', 256, 212);
+
+          ctx.font = '900 84px Georgia, serif';
+          ctx.fillText('NEW WAV', 256, 296);
+        } else if (id === 'lovepulse') {
+          const g = ctx.createRadialGradient(256, 240, 40, 256, 256, 360);
+          g.addColorStop(0, '#A81C22');
+          g.addColorStop(1, '#5E0B10');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 512, 512);
+          drawNoise(ctx, 512, 512, 0.14);
+
+          ctx.save();
+          const hg = ctx.createLinearGradient(110, 100, 400, 400);
+          hg.addColorStop(0, '#FFFFFF');
+          hg.addColorStop(0.35, '#9CA3AF');
+          hg.addColorStop(0.65, '#F3F4F6');
+          hg.addColorStop(1, '#6B7280');
+          ctx.strokeStyle = hg;
+          ctx.lineWidth = 12;
+          ctx.beginPath();
+          ctx.moveTo(256, 410);
+          ctx.bezierCurveTo(100, 310, 75, 190, 145, 130);
+          ctx.bezierCurveTo(195, 90, 240, 125, 256, 155);
+          ctx.bezierCurveTo(272, 125, 317, 90, 367, 130);
+          ctx.bezierCurveTo(437, 190, 412, 310, 256, 410);
+          ctx.stroke();
+          ctx.restore();
+
+          const tg = ctx.createLinearGradient(0, 220, 0, 295);
+          tg.addColorStop(0, '#FFFFFF');
+          tg.addColorStop(0.5, '#C4C9D4');
+          tg.addColorStop(1, '#F9FAFB');
+          ctx.fillStyle = tg;
+          ctx.font = 'italic 800 66px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.shadowColor = 'rgba(0,0,0,0.45)';
+          ctx.shadowBlur = 10;
+          ctx.fillText('LOVE PULSE', 256, 282);
+        } else if (id === 'pleasure') {
+          ctx.fillStyle = '#F2AF4A';
+          ctx.fillRect(0, 0, 512, 512);
+          ctx.beginPath();
+          ctx.moveTo(0, 190);
+          ctx.lineTo(256, 325);
+          ctx.lineTo(512, 190);
+          ctx.strokeStyle = 'rgba(160, 78, 12, 0.32)';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(256, 325, 42, Math.PI, 0);
+          ctx.fillStyle = '#ECA63E';
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#DC3E18';
+          ctx.textAlign = 'center';
+          ctx.font = '700 96px Georgia, serif';
+          ctx.fillText('Pleasure', 256, 126);
+          ctx.font = 'italic 500 54px Georgia, serif';
+          ctx.fillText('Special', 256, 184);
+          ctx.font = '700 44px Georgia, serif';
+          ctx.fillText('MINI ALBUM', 256, 232);
+          ctx.font = '700 28px Georgia, serif';
+          ctx.fillText('TREASURE', 256, 466);
+        } else if (id === 'lastnight') {
+          const sky = ctx.createLinearGradient(0, 0, 0, 310);
+          sky.addColorStop(0, '#CBD2D8');
+          sky.addColorStop(1, '#B4BDC4');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, 512, 315);
+
+          ctx.fillStyle = '#5D7082';
+          ctx.beginPath();
+          ctx.moveTo(0, 315);
+          ctx.quadraticCurveTo(180, 260, 270, 285);
+          ctx.quadraticCurveTo(390, 295, 512, 315);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#4B3A26';
+          ctx.fillRect(0, 315, 512, 197);
+
+          ctx.fillStyle = '#686464';
+          ctx.beginPath();
+          ctx.moveTo(252, 315);
+          ctx.lineTo(260, 315);
+          ctx.lineTo(512, 465);
+          ctx.lineTo(512, 512);
+          ctx.lineTo(0, 512);
+          ctx.lineTo(0, 465);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = '#C9A84C';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(256, 315);
+          ctx.lineTo(256, 512);
+          ctx.stroke();
+
+          drawNoise(ctx, 512, 512, 0.14);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.textAlign = 'center';
+          ctx.shadowColor = 'rgba(255,255,255,0.45)';
+          ctx.shadowBlur = 12;
+          ctx.font = '700 108px Georgia, serif';
+          ctx.fillText('LAST', 256, 128);
+          ctx.fillText('NIGHT', 256, 224);
+
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = 'rgba(255,255,255,0.65)';
+          ctx.font = '600 14px "Inter Tight", sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText('TREASURE', 486, 492);
+        } else if (id === 'specialmoment') {
+          ctx.fillStyle = '#8CC2E8';
+          ctx.fillRect(0, 0, 512, 512);
+
+          ctx.fillStyle = '#81B7DE';
+          ctx.beginPath();
+          ctx.moveTo(0, 210);
+          ctx.lineTo(256, 395);
+          ctx.lineTo(512, 210);
+          ctx.lineTo(512, 512);
+          ctx.lineTo(0, 512);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(30, 55, 90, 0.15)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(0, 180);
+          ctx.lineTo(256, 375);
+          ctx.lineTo(512, 180);
+          ctx.stroke();
+
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.28)';
+          ctx.shadowBlur = 14;
+          ctx.shadowOffsetY = 6;
+          ctx.fillStyle = '#A83823';
+          ctx.beginPath();
+          ctx.arc(256, 376, 54, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          ctx.strokeStyle = '#C9543C';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(256, 376, 38, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#7E2414';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(256, 354);
+          ctx.lineTo(276, 368);
+          ctx.lineTo(256, 398);
+          ctx.lineTo(236, 368);
+          ctx.closePath();
+          ctx.stroke();
+
+          ctx.fillStyle = '#424E6B';
+          ctx.textAlign = 'center';
+          ctx.font = 'italic 600 62px Georgia, serif';
+          ctx.fillText('SPECIAL', 266, 134);
+          ctx.fillText('MOMENT', 256, 192);
+          ctx.font = '700 22px "Inter Tight", sans-serif';
+          ctx.fillText('TREASURE', 286, 224);
+          ctx.font = '600 13px "Inter Tight", sans-serif';
+          ctx.fillText('2025 FAN CONCERT IN JAPAN', 256, 250);
+        } else if (id === 'bomb') {
+          ctx.fillStyle = '#F2F2F0';
+          ctx.fillRect(0, 0, 512, 512);
+          drawNoise(ctx, 512, 512, 0.12);
+
+          ctx.fillStyle = '#D91E28';
+          ctx.strokeStyle = '#111113';
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.moveTo(256, 435);
+          ctx.bezierCurveTo(90, 340, 75, 200, 155, 160);
+          ctx.bezierCurveTo(210, 132, 245, 168, 256, 190);
+          ctx.bezierCurveTo(267, 168, 302, 132, 357, 160);
+          ctx.bezierCurveTo(437, 200, 422, 340, 256, 435);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#111113';
+          ctx.beginPath();
+          ctx.arc(256, 86, 24, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#111113';
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.moveTo(256, 168);
+          ctx.quadraticCurveTo(285, 128, 256, 90);
+          ctx.stroke();
+
+          ctx.font = '900 94px "Inter Tight", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.lineWidth = 14;
+          ctx.strokeStyle = '#111113';
+          ctx.strokeText('B.O.M.B', 256, 326);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText('B.O.M.B', 256, 326);
+
+          ctx.font = '800 28px "Inter Tight", sans-serif';
+          ctx.strokeStyle = '#111113';
+          ctx.lineWidth = 6;
+          ctx.strokeText('KABOOM VER.', 256, 376);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText('KABOOM VER.', 256, 376);
+        } else if (id === 'reboot') {
+          ctx.fillStyle = '#070709';
+          ctx.fillRect(0, 0, 512, 512);
+
+          [190, 154, 118, 86].forEach((r, idx) => {
+            ctx.beginPath();
+            ctx.arc(256, 268, r, 0, Math.PI * 2);
+            ctx.strokeStyle = idx % 2 === 0 ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.08)';
+            ctx.lineWidth = idx === 1 ? 14 : 3;
+            ctx.stroke();
+          });
+
+          ctx.save();
+          ctx.strokeStyle = '#E11D2E';
+          ctx.shadowColor = '#E11D2E';
+          ctx.shadowBlur = 16;
+          ctx.lineWidth = 7;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(256, 272, 36, -Math.PI * 0.32, Math.PI * 1.32);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(256, 224);
+          ctx.lineTo(256, 268);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = '#C5C8CE';
+          ctx.font = '800 62px "Inter Tight", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('REBOOT', 256, 74);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '600 18px "Inter Tight", sans-serif';
+          ctx.fillText('TREASURE', 256, 476);
+        } else {
+          const bg = ctx.createRadialGradient(256, 256, 10, 256, 256, 360);
+          bg.addColorStop(0, '#14F5C8');
+          bg.addColorStop(0.28, '#057D72');
+          bg.addColorStop(0.75, '#072E3B');
+          bg.addColorStop(1, '#041A24');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, 512, 512);
+
+          const hg = ctx.createLinearGradient(0, 256, 512, 256);
+          hg.addColorStop(0, 'rgba(20,245,200,0.4)');
+          hg.addColorStop(0.5, 'rgba(210,255,248,0.95)');
+          hg.addColorStop(1, 'rgba(20,245,200,0.4)');
+          ctx.fillStyle = hg;
+          ctx.fillRect(0, 251, 512, 10);
+
+          const vg = ctx.createLinearGradient(256, 90, 256, 420);
+          vg.addColorStop(0, 'rgba(20,245,200,0)');
+          vg.addColorStop(0.5, 'rgba(210,255,248,0.9)');
+          vg.addColorStop(1, 'rgba(20,245,200,0)');
+          ctx.fillStyle = vg;
+          ctx.fillRect(253, 90, 6, 330);
+
+          drawNoise(ctx, 512, 512, 0.15);
+
+          ctx.fillStyle = '#A8FFEE';
+          ctx.font = '800 58px "Inter Tight", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('TREASURE', 256, 80);
+
+          ctx.textAlign = 'left';
+          ctx.font = '600 13px "Inter Tight", sans-serif';
+          ctx.fillText('1st MINI ALBUM', 36, 452);
+          ctx.fillText('THE SECOND STEP : CHAPTER ONE', 36, 474);
+        }
+
+        return c.toDataURL('image/png');
+      }
+
+      /* -------------------------------------------------------
+         2. MASTER DATA DEFINITIONS
+      ------------------------------------------------------- */
+      const ALBUMS = [
+        { id: 'shock', title: 'SHOCK', meta: '2026.11 · DIGITAL SINGLE', desc: '粗粝水泥质感与声波脉冲，2026 年末最具冲击力的先锋单曲。' },
+        { id: 'newwav', title: 'NEW WAV', meta: '2026.06 · 4th MINI ALBUM', desc: '第四张迷你专辑，带来 2026 盛夏全新声浪与清爽律动。' },
+        { id: 'lovepulse', title: 'LOVE PULSE', meta: '2025.09 · 3rd MINI ALBUM', desc: '深绯红与液态金属心形脉冲，摩登浪漫的第三张迷你专辑。' },
+        { id: 'pleasure', title: 'Pleasure', meta: '2025.03 · SPECIAL MINI ALBUM', desc: '暖琥珀橘信封设计，收录温暖治愈的春日主打《YELLOW》。' },
+        { id: 'lastnight', title: 'LAST NIGHT', meta: '2024.12 · DIGITAL SINGLE', desc: '延伸向远山的胶片公路，充满青春悸动的冬日浪漫单曲。' },
+        { id: 'specialmoment', title: 'SPECIAL MOMENT', meta: '2025 · FAN CONCERT EDITION', desc: '天蓝信封与暗红宝石火漆印章，封存与 TEUME 的特别瞬间。' },
+        { id: 'bomb', title: 'B.O.M.B', meta: '2023.10 · KABOOM VER.', desc: '涂鸦白墙与红心炸弹，点燃全场蹦迪气氛的能量之作。' },
+        { id: 'reboot', title: 'REBOOT', meta: '2023.07 · 2nd FULL ALBUM', desc: '纯黑机械圆环与红色电源键，开启 TREASURE 全新重启篇章。' },
+        { id: 'chapterone', title: 'THE SECOND STEP : CH.1', meta: '2022.02 · 1st MINI ALBUM', desc: '深青光晕与十字星芒，《JIKJIN》直进引擎轰鸣的经典起点。' },
+      ];
+
+      ALBUMS.forEach(a => {
+        a.defaultUrl = generateAlbumDataUrl(a.id);
+        a.coverUrl = a.defaultUrl;
+      });
+
+      const MEMBERS = [
+        '崔玹硕 HYUNSUK', '朴志焄 JIHOON', '金本芳典 YOSHI', '金俊奎 JUNKYU', '尹材赫 JAEHYUK',
+        '滨田朝光 ASAHI', '金道荣 DOYOUNG', 'HARUTO', '朴炡禹 JEONGWOO', '苏庭焕 JUNGHWAN'
+      ];
+
+      const PERSONAS = [
+        '全场蹦迪人', '抢票战神', '大赏见证者', '云端守望者',
+        '周边富翁', '熬夜刷直拍', '舞台鉴赏家', '安可大合唱主力'
+      ];
+
+      const QUICK_SONGS = [
+        'SHOCK', 'ZOOM ZOOM', 'NALLY-NA', 'Going Crazy', 'PARADISE',
+        'YELLOW', 'KING KONG', 'BONA BONA', 'JIKJIN', 'DARARI', 'B.O.M.B'
+      ];
+
+      const TMAP_EPISODES = [
+        { ep: 'EP.77', date: '2026.03.25', en: 'THE STRANGE EXHIBITION', zh: '奇妙的展示会' },
+        { ep: 'EP.78', date: '2026.04.08', en: 'COPS AND THIEVES', zh: '警察与小偷' },
+        { ep: 'EP.79', date: '2026.04.22', en: 'TREASURE TEAM-BUILDING EVENT', zh: '团结大会' },
+        { ep: 'EP.80', date: '2026.04.29', en: "WHO'S THE MAFIA?", zh: '寻找黑手党' },
+        { ep: 'EP.81', date: '2026.05.13', en: "A REAL MAN? THAT'S ME!", zh: '真正的男子汉就是我' },
+        { ep: 'EP.82', date: '2026.05.20', en: 'THE ULTIMATE PHYSICAL SHOWDOWN', zh: '终极体能对决' },
+        { ep: 'EP.83', date: '2026.06.17', en: 'TREASURE, PLEASE MAKE US SNACKS!', zh: '拜托制作零食吧' },
+        { ep: 'EP.84', date: '2026.07.08', en: 'GOAL-CRAZY TREASURE', zh: '沉迷进球的 TREASURE' },
+        { ep: 'EP.85', date: '2026.07.15', en: 'TREASURE FC LEGENDS MATCH', zh: 'TREASURE FC 传奇赛' },
+        { ep: 'EP.86', date: '2026.08.05', en: 'WORK MAP', zh: '打工地图' },
+        { ep: 'EP.87', date: '2026.08.12', en: 'A PLEASANT AFTERNOON SHIFT', zh: '愉快的午后班次' },
+        { ep: 'EP.88', date: '2026.09.09', en: 'TREASURE SURVIVAL', zh: '一起欢笑生存战' },
+        { ep: 'EP.89', date: '2026.09.16', en: 'FIERCE COMPETITION FOR SURVIVAL', zh: '激烈生存大比拼' },
+        { ep: 'EP.90', date: '2026.10.07', en: 'HEALING CAMPING', zh: '治愈露营' },
+        { ep: 'EP.91', date: '2026.10.14', en: 'TREASURE SUMMER VACATION', zh: '夏日度假特辑' },
+        { ep: 'EP.92', date: '2026.12.02', en: 'JEOSEUNGJEON', zh: '阴间之战' },
+        { ep: 'EP.93', date: '2026.12.23', en: '2027 CALENDAR PROJECT', zh: '2027 年历企划' }
+      ];
+
+      const TOUR_DATA = {
+        pulseon: {
+          title: '2025–26 TREASURE TOUR [PULSE ON]（2026 场次）',
+          groups: [
+            {
+              country: '🇯🇵 日本',
+              stops: [
+                { id: 'po-yokohama', label: '横滨 K-Arena', date: '01.10–11', short: 'PULSE ON 横滨' },
+                { id: 'po-osaka', label: '大阪 京瓷巨蛋', date: '02.10–11', short: 'PULSE ON 大阪巨蛋' }
+              ]
+            },
+            {
+              country: '🇨🇳 中国港澳台',
+              stops: [
+                { id: 'po-macau', label: '澳门 威尼斯人', date: '03.06', short: 'PULSE ON 澳门' },
+                { id: 'po-taipei', label: '台北 林口体育馆', date: '03.28', short: 'PULSE ON 台北' },
+                { id: 'po-hk', label: '香港 亚博馆', date: '05.09', short: 'PULSE ON 香港' }
+              ]
+            },
+            {
+              country: '🌏 东南亚',
+              stops: [
+                { id: 'po-manila', label: '马尼拉', date: '04.18', short: 'PULSE ON 马尼拉' },
+                { id: 'po-jakarta', label: '雅加达', date: '04.25–26', short: 'PULSE ON 雅加达' },
+                { id: 'po-sg', label: '新加坡', date: '05.03', short: 'PULSE ON 新加坡' },
+                { id: 'po-bkk', label: '曼谷 国家体育场', date: '05.16', short: 'PULSE ON 曼谷' },
+                { id: 'po-kl', label: '吉隆坡', date: '05.30', short: 'PULSE ON 吉隆坡' }
+              ]
+            }
+          ]
+        },
+        newwav: {
+          title: 'TREASURE THE STAGE 2026 [NEW WAV : LIVE]（3rd Fan Concert）',
+          groups: [
+            {
+              country: '🇰🇷 韩国',
+              stops: [
+                { id: 'nw-seoul', label: '首尔 高丽大学化汀体育馆', date: '06.19–21', short: 'NEW WAV 首尔' }
+              ]
+            },
+            {
+              country: '🇯🇵 日本（7城巡演）',
+              stops: [
+                { id: 'nw-osaka', label: '大阪城Hall', date: '07.08–09', short: 'NEW WAV 大阪' },
+                { id: 'nw-yokohama', label: '横滨 K-Arena', date: '07.18–20', short: 'NEW WAV 横滨' },
+                { id: 'nw-kobe', label: '神户 GLION Arena', date: '07.25–26', short: 'NEW WAV 神户' },
+                { id: 'nw-aichi', label: '爱知 IG Arena', date: '08.01–02', short: 'NEW WAV 爱知' },
+                { id: 'nw-fukui', label: '福井 Sundome', date: '08.08–09', short: 'NEW WAV 福井' },
+                { id: 'nw-fukuoka', label: '福冈 Marine Messe', date: '08.22–23', short: 'NEW WAV 福冈' },
+                { id: 'nw-tokyo', label: '东京 有明体育馆', date: '09.05–06', short: 'NEW WAV 东京' }
+              ]
+            },
+            {
+              country: '🇨🇳 中国港澳台',
+              stops: [
+                { id: 'nw-hk', label: '香港 亚博馆', date: '09.12', short: 'NEW WAV 香港' },
+                { id: 'nw-kh', label: '高雄 高雄巨蛋', date: '09.26', short: 'NEW WAV 高雄' }
+              ]
+            }
+          ]
+        },
+        festivals: {
+          title: '2026 拼盘音乐节 · 颁奖礼 · 年末舞台',
+          groups: [
+            {
+              country: '🏆 全球舞台与年末盛典（08.14 – 12.25）',
+              stops: [
+                { id: 'ev-kcon', label: '🇺🇸 KCON LA 2026 · 洛杉矶', date: '08.14–16', short: 'KCON LA 2026' },
+                { id: 'ev-tma', label: '🇰🇷 2026 TMA 颁奖礼 · 釜山', date: '09.19', short: '2026 TMA 釜山' },
+                { id: 'ev-kgma', label: '🇰🇷 2026 KGMA · 首尔高尺巨蛋 (大赏4冠)', date: '11.07', short: '2026 KGMA 大赏' },
+                { id: 'ev-mama', label: '🇯🇵 2026 MAMA AWARDS · 大阪京瓷巨蛋 (双冠)', date: '11.20', short: '2026 MAMA 大阪' },
+                { id: 'ev-ntv', label: '🇯🇵 NTV Best Artist 2026 · 日本', date: '11.28', short: 'NTV Best Artist' },
+                { id: 'ev-sbs', label: '🇰🇷 2026 SBS 歌谣大战 30周年 · 一山 KINTEX', date: '12.25', short: '12.25 SBS 歌谣大战' }
+              ]
+            }
+          ]
+        }
+      };
+
+      const TRUZ_CHARS = [
+        { id: 'chilli', name: 'CHILLI', member: '崔玹硕', color: '#E11D48' },
+        { id: 'romy', name: 'ROMY', member: '朴志焄', color: '#F472B6' },
+        { id: 'yochi', name: 'YOCHI', member: 'YOSHI', color: '#38BDF8' },
+        { id: 'bonbon', name: 'BONBON', member: '金俊奎', color: '#94A3B8' },
+        { id: 'lawoo', name: 'LAWOO', member: '尹材赫', color: '#F59E0B' },
+        { id: 'hikun', name: 'HIKUN', member: 'ASAHI', color: '#60A5FA' },
+        { id: 'som', name: 'SOM', member: '金道荣', color: '#A78BFA' },
+        { id: 'ruru', name: 'RURU', member: 'HARUTO', color: '#818CF8' },
+        { id: 'woopy', name: 'WOOPY', member: '朴炡禹', color: '#FB923C' },
+        { id: 'podong', name: 'PODONG', member: '苏庭焕', color: '#FACC15' }
+      ];
+
+      const TRUZ_SERIES = [
+        '经典日二系列',
+        'TRUZ指套系列',
+        'TRUZ爱心系列',
+        '奶瓶奶嘴系列',
+        '外星人系列',
+        'TRUZ长腿系列',
+        'TRUZ中区限定冰箱贴系列',
+        'TRUZ中区限定捕梦网系列',
+        'YG二胎系列'
+      ];
+
+      const CONTENT_CHIPS = [
+        'TREASURE MAP 爆笑团综',
+        'T.M.I 幕后花絮',
+        'Weverse 深夜突袭直播',
+        '回归舞台 & 练习室直拍',
+        '演唱会安可饭撒',
+        '成员自作曲 / 翻唱翻跳'
+      ];
+
+      const LUCK_PERSONAS = [
+        { id: 'magnet', icon: '🧲', title: '一发入魂·本命吸铁石', desc: '抽卡自带本命光环' },
+        { id: 'allin', icon: '📦', title: '端盒战神·全员我都要', desc: '小朋友才做选择' },
+        { id: 'trader', icon: '🔄', title: '换卡大师·曲线救国派', desc: '开专全靠换卡圆梦' },
+        { id: 'music', icon: '🎧', title: '纯享音游·佛系听歌党', desc: '用心感受舞台与音源' },
+        { id: 'collector', icon: '✨', title: '精致谷美·周边收藏家', desc: '痛包与展示柜永不空缺' }
+      ];
+
+      /* -------------------------------------------------------
+         3. APPLICATION STATE
+      ------------------------------------------------------- */
+      const state = {
+        nickname: '',
+        stanYear: '2020 出道元年',
+        isOT10: false,
+        members: [],
+        personas: ['舞台鉴赏家'],
+        favAlbumId: 'shock',
+        topSong: 'SHOCK',
+        isCustomSong: false,
+        customSongText: '',
+        albumCount: 2,
+        isCloudStan: false,
+        activeTourTab: 'pulseon',
+        selectedStops: new Set(),
+        customOffline: '',
+        moment: '',
+        noTruz: false,
+        selectedTruzChars: new Set(),
+        truzSeriesCounts: {},
+        truzNote: '',
+        selectedContents: new Set(['回归舞台 & 练习室直拍']),
+        happyMoment: '',
+        luckPersonaId: 'magnet',
+        bestMerch: '',
+        tmapWatchLater: false,
+        tmapSearch: '',
+        selectedTmapEp: 'EP.90',
+        message: '2027 也要在更大的蓝色海洋里见面！',
+        posterTheme: 'light',
+        archiveNo: 'NO.2026-TM-' + String(Math.floor(1000 + Math.random() * 9000))
+      };
+
+      /* -------------------------------------------------------
+         4. TOAST UTILITY
+      ------------------------------------------------------- */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      /* -------------------------------------------------------
+         5. HERO 3D PHYSICAL ALBUM + SPINNING CD VORTEX ENGINE
+      ------------------------------------------------------- */
+      const vortexStage = document.getElementById('vortex-stage');
+      let vortexNodes = [];
+      let pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+      let vortexTime = 0;
+      let lastTs = performance.now();
+
+      function buildVortexStage() {
+        vortexStage.querySelectorAll('.vortex-item').forEach(n => n.remove());
+        vortexNodes = ALBUMS.map((album, idx) => {
+          const item = document.createElement('div');
+          item.className = 'vortex-item';
+          item.innerHTML = `
+            <div class="album-pack">
+              <div class="cd-disc"></div>
+              <div class="album-sleeve">
+                <img data-album-img="${album.id}" src="${album.coverUrl}" alt="${album.title}" />
+              </div>
+            </div>
+            <div class="vortex-badge">${album.title}</div>
+          `;
+          item.addEventListener('click', () => openAlbumModal(album));
+          vortexStage.appendChild(item);
+          return { el: item, idx };
+        });
+      }
+
+      vortexStage.addEventListener('pointermove', (e) => {
+        const r = vortexStage.getBoundingClientRect();
+        pointer.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        pointer.ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      });
+      vortexStage.addEventListener('pointerleave', () => {
+        pointer.tx = 0;
+        pointer.ty = 0;
+      });
+
+      function animateVortex(now) {
+        const dt = Math.min((now - lastTs) / 1000, 0.05);
+        lastTs = now;
+        vortexTime += dt * 0.42;
+
+        pointer.x += (pointer.tx - pointer.x) * 0.07;
+        pointer.y += (pointer.ty - pointer.y) * 0.07;
+
+        const rect = vortexStage.getBoundingClientRect();
+        const w = rect.width || 900;
+        const h = rect.height || 460;
+        const rx = Math.min(w * 0.35, 345);
+        const ry = Math.min(h * 0.27, 128);
+        const count = vortexNodes.length;
+
+        vortexNodes.forEach((node, i) => {
+          const angle = (i / count) * Math.PI * 2 + vortexTime;
+          const depth = Math.sin(angle);
+          const spiralWave = Math.cos(angle * 2 + vortexTime * 0.8) * 14;
+
+          const x = Math.cos(angle) * rx + pointer.x * (24 + depth * 12);
+          const y = depth * ry + spiralWave + pointer.y * (18 + depth * 8);
+          const z = depth * 170;
+          const rotY = Math.cos(angle) * 26 + pointer.x * 10;
+          const rotZ = Math.sin(angle) * 6;
+          const scale = 0.72 + ((depth + 1) / 2) * 0.36;
+          const opacity = 0.55 + ((depth + 1) / 2) * 0.45;
+
+          node.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+          node.el.style.opacity = opacity.toFixed(3);
+          node.el.style.zIndex = Math.round(z + 300);
+        });
+
+        requestAnimationFrame(animateVortex);
+      }
+
+      /* -------------------------------------------------------
+         6. ALBUM DETAIL MODAL & LOCAL COVER UPLOADER
+      ------------------------------------------------------- */
+      const albumModal = document.getElementById('album-modal');
+      let activeModalAlbum = null;
+
+      function openAlbumModal(album) {
+        activeModalAlbum = album;
+        document.getElementById('modal-album-meta').textContent = album.meta;
+        document.getElementById('modal-album-title').textContent = album.title;
+        document.getElementById('modal-album-img').src = album.coverUrl;
+        document.getElementById('modal-album-desc').textContent = album.desc;
+        albumModal.classList.add('open');
+      }
+
+      function closeAlbumModal() {
+        albumModal.classList.remove('open');
+      }
+
+      document.getElementById('album-modal-close').addEventListener('click', closeAlbumModal);
+      albumModal.addEventListener('click', (e) => { if (e.target === albumModal) closeAlbumModal(); });
+
+      document.getElementById('modal-set-fav-btn').addEventListener('click', () => {
+        if (!activeModalAlbum) return;
+        state.favAlbumId = activeModalAlbum.id;
+        renderAlbumSelector();
+        updateProgress();
+        closeAlbumModal();
+        showToast(`已将《${activeModalAlbum.title}》设为 2026 年度最爱专辑`);
+      });
+
+      const uploadModal = document.getElementById('upload-modal');
+      const uploadSlots = document.getElementById('upload-slots');
+
+      function renderUploadSlots() {
+        uploadSlots.innerHTML = '';
+        ALBUMS.forEach((album) => {
+          const label = document.createElement('label');
+          label.className = 'group flex flex-col p-2 rounded-2xl bg-snow hairline cursor-pointer hover:border-black/25 transition-colors';
+          label.innerHTML = `
+            <input type="file" accept="image/*" class="hidden" />
+            <div class="aspect-square rounded-xl overflow-hidden bg-mist relative">
+              <img src="${album.coverUrl}" alt="${album.title}" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[11px] font-medium">
+                点击替换
+              </div>
+            </div>
+            <div class="mt-1.5 text-[11px] font-medium text-ink truncate">${album.title}</div>
+          `;
+          label.querySelector('input').addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              album.coverUrl = ev.target.result;
+              syncAllAlbumImages();
+              renderUploadSlots();
+              showToast(`已更新《${album.title}》封面`);
+            };
+            reader.readAsDataURL(file);
+          });
+          uploadSlots.appendChild(label);
+        });
+      }
+
+      function syncAllAlbumImages() {
+        ALBUMS.forEach(a => {
+          document.querySelectorAll(`img[data-album-img="${a.id}"]`).forEach(img => {
+            img.src = a.coverUrl;
+          });
+        });
+        if (!document.getElementById('poster-section').classList.contains('hidden')) {
+          renderPosterPreview();
+        }
+      }
+
+      document.getElementById('open-upload-btn').addEventListener('click', () => {
+        renderUploadSlots();
+        uploadModal.classList.add('open');
+      });
+      document.getElementById('upload-modal-close').addEventListener('click', () => uploadModal.classList.remove('open'));
+      document.getElementById('upload-done-btn').addEventListener('click', () => uploadModal.classList.remove('open'));
+      uploadModal.addEventListener('click', (e) => { if (e.target === uploadModal) uploadModal.classList.remove('open'); });
+
+      document.getElementById('reset-covers-btn').addEventListener('click', () => {
+        ALBUMS.forEach(a => { a.coverUrl = a.defaultUrl; });
+        syncAllAlbumImages();
+        renderUploadSlots();
+        showToast('已恢复内置高清封面');
+      });
+
+      /* -------------------------------------------------------
+         7. RENDER & BIND 7-STEP FORM CONTROLS
+      ------------------------------------------------------- */
+      // Step 01
+      document.getElementById('input-nickname').addEventListener('input', (e) => {
+        state.nickname = e.target.value.trim();
+        updateProgress();
+      });
+      document.getElementById('select-stan-year').addEventListener('change', (e) => {
+        state.stanYear = e.target.value;
+      });
+
+      const membersGrid = document.getElementById('members-grid');
+      const ot10Btn = document.getElementById('ot10-btn');
+
+      function renderMembers() {
+        membersGrid.innerHTML = '';
+        ot10Btn.classList.toggle('selected-blue', state.isOT10);
+        MEMBERS.forEach(m => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isSel = state.isOT10 || state.members.includes(m);
+          btn.className = `pill-choice px-3.5 py-1.5 text-xs font-medium ${isSel ? 'selected' : ''}`;
+          btn.textContent = m;
+          btn.addEventListener('click', () => {
+            if (state.isOT10) {
+              state.isOT10 = false;
+              state.members = [m];
+            } else {
+              const idx = state.members.indexOf(m);
+              if (idx >= 0) state.members.splice(idx, 1);
+              else state.members.push(m);
+              if (state.members.length === MEMBERS.length) state.isOT10 = true;
+            }
+            renderMembers();
+            updateProgress();
+          });
+          membersGrid.appendChild(btn);
+        });
+      }
+
+      ot10Btn.addEventListener('click', () => {
+        state.isOT10 = !state.isOT10;
+        state.members = state.isOT10 ? [...MEMBERS] : [];
+        renderMembers();
+        updateProgress();
+      });
+
+      const personasGrid = document.getElementById('personas-grid');
+      function renderPersonas() {
+        personasGrid.innerHTML = '';
+        PERSONAS.forEach(p => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `pill-choice px-3.5 py-1.5 text-xs font-medium ${state.personas.includes(p) ? 'selected' : ''}`;
+          btn.textContent = p;
+          btn.addEventListener('click', () => {
+            const idx = state.personas.indexOf(p);
+            if (idx >= 0) state.personas.splice(idx, 1);
+            else state.personas.push(p);
+            renderPersonas();
+            updateProgress();
+          });
+          personasGrid.appendChild(btn);
+        });
+      }
+
+      // Step 02
+      const albumSelectorGrid = document.getElementById('album-selector-grid');
+      function renderAlbumSelector() {
+        albumSelectorGrid.innerHTML = '';
+        ALBUMS.forEach(album => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          const isSel = state.favAlbumId === album.id;
+          card.className = `album-radio-card text-left flex items-center gap-3.5 p-3 rounded-2xl bg-white ${isSel ? 'selected' : ''}`;
+          card.innerHTML = `
+            <div class="mini-album-wrap">
+              <div class="mini-cd"></div>
+              <div class="mini-sleeve">
+                <img data-album-img="${album.id}" src="${album.coverUrl}" alt="${album.title}" />
+              </div>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-semibold text-ink truncate">${album.title}</div>
+              <div class="text-[11px] text-muted mt-0.5 truncate">${album.meta}</div>
+              ${isSel ? '<span class="inline-block mt-1.5 px-2 py-0.5 rounded-full bg-sapphire/10 text-sapphire text-[10px] font-semibold">已选为年度最爱</span>' : ''}
+            </div>
+          `;
+          card.addEventListener('click', () => {
+            state.favAlbumId = album.id;
+            renderAlbumSelector();
+            updateProgress();
+          });
+          albumSelectorGrid.appendChild(card);
+        });
+      }
+
+      const songPillsEl = document.getElementById('song-pills');
+      const customSongWrap = document.getElementById('custom-song-wrap');
+      const inputSong = document.getElementById('input-song');
+
+      function renderSongPills() {
+        songPillsEl.innerHTML = '';
+        QUICK_SONGS.forEach(s => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isActive = !state.isCustomSong && state.topSong === s;
+          btn.className = `pill-choice px-3 py-1.5 text-xs font-medium ${isActive ? 'selected' : ''}`;
+          btn.textContent = s;
+          btn.addEventListener('click', () => {
+            state.isCustomSong = false;
+            state.topSong = s;
+            customSongWrap.classList.add('hidden');
+            renderSongPills();
+            updateProgress();
+          });
+          songPillsEl.appendChild(btn);
+        });
+
+        const customBtn = document.createElement('button');
+        customBtn.type = 'button';
+        customBtn.className = `pill-choice px-3 py-1.5 text-xs font-medium ${state.isCustomSong ? 'selected-blue' : ''}`;
+        customBtn.textContent = state.isCustomSong && state.customSongText
+          ? `✎ ${state.customSongText}`
+          : '+ 自填歌曲';
+        customBtn.addEventListener('click', () => {
+          state.isCustomSong = true;
+          customSongWrap.classList.remove('hidden');
+          inputSong.focus();
+          renderSongPills();
+          updateProgress();
+        });
+        songPillsEl.appendChild(customBtn);
+      }
+
+      inputSong.addEventListener('input', (e) => {
+        state.customSongText = e.target.value.trim();
+        state.isCustomSong = true;
+        state.topSong = state.customSongText || 'SHOCK';
+        renderSongPills();
+        updateProgress();
+      });
+
+      const albumCountVal = document.getElementById('album-count-val');
+      document.getElementById('album-count-minus').addEventListener('click', () => {
+        state.albumCount = Math.max(0, state.albumCount - 1);
+        albumCountVal.textContent = `${state.albumCount} 张`;
+      });
+      document.getElementById('album-count-plus').addEventListener('click', () => {
+        state.albumCount = Math.min(999, state.albumCount + 1);
+        albumCountVal.textContent = `${state.albumCount} 张`;
+      });
+
+      // Step 03
+      const tourPanelsEl = document.getElementById('tour-panels');
+      const offlineBadge = document.getElementById('offline-summary-badge');
+
+      function updateOfflineCounts() {
+        const count = state.selectedStops.size;
+        offlineBadge.textContent = state.isCloudStan ? '☁️ 云端守望模式' : `已解锁 ${count} 场线下`;
+
+        ['pulseon', 'newwav', 'festivals'].forEach(key => {
+          const allIds = TOUR_DATA[key].groups.flatMap(g => g.stops.map(s => s.id));
+          const selCount = allIds.filter(id => state.selectedStops.has(id)).length;
+          const badge = document.querySelector(`[data-tab-count="${key}"]`);
+          if (badge) badge.textContent = selCount > 0 ? `(${selCount})` : '';
+        });
+      }
+
+      function renderTourPanel() {
+        const data = TOUR_DATA[state.activeTourTab];
+        tourPanelsEl.innerHTML = `
+          <div class="space-y-3.5">
+            ${data.groups.map(group => `
+              <div class="p-4 rounded-2xl bg-snow border border-black/[0.05]">
+                <div class="text-xs font-semibold text-ink mb-2.5">${group.country}</div>
+                <div class="flex flex-wrap gap-2">
+                  ${group.stops.map(stop => {
+                    const isSel = state.selectedStops.has(stop.id);
+                    return `
+                      <button type="button" data-stop-id="${stop.id}" class="pill-choice px-3.5 py-1.5 text-xs font-medium flex items-center gap-1.5 ${isSel ? 'selected' : ''}">
+                        <span>${stop.label}</span>
+                        <span class="text-[10px] ${isSel ? 'text-white/75' : 'text-muted'}">${stop.date}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        tourPanelsEl.querySelectorAll('[data-stop-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.stopId;
+            if (state.selectedStops.has(id)) state.selectedStops.delete(id);
+            else state.selectedStops.add(id);
+            renderTourPanel();
+            updateOfflineCounts();
+            updateProgress();
+          });
+        });
+      }
+
+      document.querySelectorAll('[data-tour-tab]').forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.activeTourTab = tab.dataset.tourTab;
+          document.querySelectorAll('[data-tour-tab]').forEach(t => {
+            const active = t.dataset.tourTab === state.activeTourTab;
+            t.classList.toggle('active', active);
+            t.classList.toggle('text-muted', !active);
+          });
+          renderTourPanel();
+        });
+      });
+
+      const toggleCloudStan = document.getElementById('toggle-cloud-stan');
+      const offlineEventsContainer = document.getElementById('offline-events-container');
+      const momentLabel = document.getElementById('moment-label');
+      const inputMoment = document.getElementById('input-moment');
+
+      toggleCloudStan.addEventListener('change', (e) => {
+        state.isCloudStan = e.target.checked;
+        offlineEventsContainer.classList.toggle('hidden', state.isCloudStan);
+        momentLabel.textContent = state.isCloudStan
+          ? '2026 屏幕前最难忘的舞台瞬间'
+          : '今年最有意思 / 最难忘的线下瞬间';
+        inputMoment.placeholder = state.isCloudStan
+          ? '例如：看 KGMA 拿到大赏四冠那一刻激动到尖叫，或者守着 12.25 SBS 歌谣大战直播...'
+          : '例如：在京瓷巨蛋跟着全场一起喊应援，或者安可时成员走到眼前比心...';
+        updateOfflineCounts();
+        updateProgress();
+      });
+
+      document.getElementById('input-custom-offline').addEventListener('input', (e) => {
+        state.customOffline = e.target.value.trim();
+        updateProgress();
+      });
+      inputMoment.addEventListener('input', (e) => {
+        state.moment = e.target.value.trim();
+        updateProgress();
+      });
+
+      // Step 04: TRUZ
+      const truzCharsGrid = document.getElementById('truz-chars-grid');
+      function renderTruzChars() {
+        truzCharsGrid.innerHTML = '';
+        TRUZ_CHARS.forEach(c => {
+          const isSel = state.selectedTruzChars.has(c.id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `flex items-center gap-2 px-3 py-2.5 rounded-2xl border text-left transition-all ${
+            isSel
+              ? 'bg-obsidian text-white border-obsidian'
+              : 'bg-white text-ink border-black/[0.08] hover:border-black/25'
+          }`;
+          btn.innerHTML = `
+            <span class="w-3 h-3 rounded-full shrink-0" style="background:${c.color}"></span>
+            <div class="min-w-0">
+              <div class="text-xs font-semibold leading-tight truncate">${c.name}</div>
+              <div class="text-[10px] ${isSel ? 'text-white/70' : 'text-muted'}">${c.member}</div>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            if (state.selectedTruzChars.has(c.id)) state.selectedTruzChars.delete(c.id);
+            else state.selectedTruzChars.add(c.id);
+            renderTruzChars();
+            updateProgress();
+          });
+          truzCharsGrid.appendChild(btn);
+        });
+      }
+
+      const truzSeriesGrid = document.getElementById('truz-series-grid');
+      const truzSeriesCountEl = document.getElementById('truz-series-count');
+      const truzTotalQtyEl = document.getElementById('truz-total-qty');
+      const truzBreakdownListEl = document.getElementById('truz-breakdown-list');
+
+      function updateTruzSummary() {
+        const entries = TRUZ_SERIES
+          .map(name => ({ name, qty: state.truzSeriesCounts[name] || 0 }))
+          .filter(item => item.qty > 0);
+        const totalQty = entries.reduce((sum, item) => sum + item.qty, 0);
+
+        truzSeriesCountEl.textContent = entries.length;
+        truzTotalQtyEl.textContent = totalQty;
+
+        if (!entries.length) {
+          truzBreakdownListEl.innerHTML = '<span>点击上方任意系列卡片即可拉出明细并自动总计</span>';
+        } else {
+          truzBreakdownListEl.innerHTML = entries.map(item => `
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hairline text-ink font-medium">
+              <span>${item.name}</span>
+              <span class="text-sapphire tabular-nums">×${item.qty}</span>
+            </span>
+          `).join('');
+        }
+      }
+
+      function renderTruzSeries() {
+        truzSeriesGrid.innerHTML = '';
+        TRUZ_SERIES.forEach(seriesName => {
+          const qty = state.truzSeriesCounts[seriesName] || 0;
+          const isSel = qty > 0;
+          const card = document.createElement('div');
+          card.className = `flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl border transition-all cursor-pointer select-none ${
+            isSel
+              ? 'bg-obsidian text-white border-obsidian shadow-sm'
+              : 'bg-white text-ink border-black/[0.08] hover:border-black/25'
+          }`;
+          card.innerHTML = `
+            <div class="min-w-0 flex-1 pr-1">
+              <div class="text-xs font-medium leading-snug truncate">${seriesName}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${isSel ? `
+                <button type="button" data-series-delta="-1" class="w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs flex items-center justify-center">−</button>
+                <span class="w-5 text-center text-xs font-semibold tabular-nums">${qty}</span>
+                <button type="button" data-series-delta="1" class="w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs flex items-center justify-center">+</button>
+              ` : `
+                <span class="text-[11px] text-muted px-1.5">+ 勾选</span>
+              `}
+            </div>
+          `;
+
+          card.addEventListener('click', (e) => {
+            const deltaBtn = e.target.closest('[data-series-delta]');
+            if (deltaBtn) {
+              e.stopPropagation();
+              const delta = parseInt(deltaBtn.dataset.seriesDelta, 10);
+              const next = Math.max(0, Math.min(99, (state.truzSeriesCounts[seriesName] || 0) + delta));
+              if (next === 0) delete state.truzSeriesCounts[seriesName];
+              else state.truzSeriesCounts[seriesName] = next;
+            } else {
+              if (isSel) delete state.truzSeriesCounts[seriesName];
+              else state.truzSeriesCounts[seriesName] = 1;
+            }
+            renderTruzSeries();
+            updateTruzSummary();
+            updateProgress();
+          });
+
+          truzSeriesGrid.appendChild(card);
+        });
+        updateTruzSummary();
+      }
+
+      document.getElementById('toggle-no-truz').addEventListener('change', (e) => {
+        state.noTruz = e.target.checked;
+        document.getElementById('truz-content-container').classList.toggle('hidden', state.noTruz);
+        updateProgress();
+      });
+      document.getElementById('input-truz-note').addEventListener('input', (e) => {
+        state.truzNote = e.target.value.trim();
+      });
+
+      // Step 05: Content Chips & Luck Persona Cards
+      const contentChipsGrid = document.getElementById('content-chips-grid');
+      function renderContentChips() {
+        contentChipsGrid.innerHTML = '';
+        CONTENT_CHIPS.forEach(c => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `pill-choice px-3.5 py-1.5 text-xs font-medium ${state.selectedContents.has(c) ? 'selected' : ''}`;
+          btn.textContent = c;
+          btn.addEventListener('click', () => {
+            if (state.selectedContents.has(c)) state.selectedContents.delete(c);
+            else state.selectedContents.add(c);
+            renderContentChips();
+            updateProgress();
+          });
+          contentChipsGrid.appendChild(btn);
+        });
+      }
+
+      const luckPersonaGrid = document.getElementById('luck-persona-grid');
+      function renderLuckPersonas() {
+        luckPersonaGrid.innerHTML = '';
+        LUCK_PERSONAS.forEach(p => {
+          const isSel = state.luckPersonaId === p.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `text-left p-3.5 rounded-2xl border transition-all ${
+            isSel
+              ? 'bg-obsidian text-white border-obsidian shadow-sm'
+              : 'bg-white text-ink border-black/[0.08] hover:border-black/25'
+          }`;
+          btn.innerHTML = `
+            <div class="text-sm font-semibold">${p.icon} ${p.title}</div>
+            <div class="text-[11px] mt-1 ${isSel ? 'text-white/70' : 'text-muted'}">${p.desc}</div>
+          `;
+          btn.addEventListener('click', () => {
+            state.luckPersonaId = p.id;
+            renderLuckPersonas();
+            updateProgress();
+          });
+          luckPersonaGrid.appendChild(btn);
+        });
+      }
+
+      document.getElementById('input-happy-moment').addEventListener('input', e => {
+        state.happyMoment = e.target.value.trim();
+        updateProgress();
+      });
+      document.getElementById('input-best-merch').addEventListener('input', e => {
+        state.bestMerch = e.target.value.trim();
+        updateProgress();
+      });
+
+      // Step 06: TREASURE MAP 17 Episodes (Single Select + Search Filter)
+      const tmapGrid = document.getElementById('tmap-grid');
+      const tmapSelectedBadge = document.getElementById('tmap-selected-badge');
+      const toggleTmapLater = document.getElementById('toggle-tmap-later');
+      const tmapGridWrap = document.getElementById('tmap-grid-wrap');
+      const tmapSearchInput = document.getElementById('tmap-search-input');
+
+      function renderTmapGrid() {
+        tmapGrid.innerHTML = '';
+        const selectedObj = TMAP_EPISODES.find(e => e.ep === state.selectedTmapEp);
+        tmapSelectedBadge.textContent = state.tmapWatchLater
+          ? '🎬 假期补档模式'
+          : (selectedObj ? `已选：${selectedObj.ep} ${selectedObj.zh}` : '未选择');
+
+        const q = state.tmapSearch.toLowerCase();
+        const filtered = TMAP_EPISODES.filter(item =>
+          !q ||
+          item.ep.toLowerCase().includes(q) ||
+          item.zh.toLowerCase().includes(q) ||
+          item.en.toLowerCase().includes(q) ||
+          item.date.includes(q)
+        );
+
+        if (!filtered.length) {
+          tmapGrid.innerHTML = '<div class="col-span-full py-6 text-center text-xs text-muted">未找到匹配的 TREASURE MAP 期数</div>';
+          return;
+        }
+
+        filtered.forEach(item => {
+          const isSel = state.selectedTmapEp === item.ep;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `text-left p-3.5 rounded-2xl border transition-all ${
+            isSel
+              ? 'bg-obsidian text-white border-obsidian shadow-sm'
+              : 'bg-white text-ink border-black/[0.08] hover:border-black/25'
+          }`;
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider ${isSel ? 'bg-white/15 text-white' : 'bg-snow text-ink'}">${item.ep}</span>
+                <span class="text-[10px] tabular-nums ${isSel ? 'text-white/65' : 'text-muted'}">${item.date}</span>
+              </div>
+              ${isSel ? '<span class="px-2 py-0.5 rounded-full bg-sapphire text-white text-[10px] font-semibold">★ 年度最爱</span>' : ''}
+            </div>
+            <div class="mt-2 text-xs font-semibold leading-snug truncate">${item.zh}</div>
+            <div class="mt-0.5 text-[10px] tracking-wide truncate ${isSel ? 'text-white/60' : 'text-muted'}">${item.en}</div>
+          `;
+          btn.addEventListener('click', () => {
+            state.selectedTmapEp = item.ep;
+            renderTmapGrid();
+            updateProgress();
+          });
+          tmapGrid.appendChild(btn);
+        });
+      }
+
+      toggleTmapLater.addEventListener('change', (e) => {
+        state.tmapWatchLater = e.target.checked;
+        tmapGridWrap.classList.toggle('hidden', state.tmapWatchLater);
+        renderTmapGrid();
+        updateProgress();
+      });
+
+      tmapSearchInput.addEventListener('input', (e) => {
+        state.tmapSearch = e.target.value.trim();
+        renderTmapGrid();
+      });
+
+      // Step 07: Message
+      const inputMessage = document.getElementById('input-message');
+      inputMessage.value = state.message;
+      inputMessage.addEventListener('input', e => {
+        state.message = e.target.value.trim();
+        updateProgress();
+      });
+
+      document.querySelectorAll('.msg-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.message = btn.textContent.trim();
+          inputMessage.value = state.message;
+          updateProgress();
+        });
+      });
+
+      // Progress Bar
+      function updateProgress() {
+        let score = 0;
+        if (state.nickname) score += 15;
+        if (state.isOT10 || state.members.length > 0) score += 15;
+        if (state.favAlbumId && state.topSong) score += 15;
+        if (state.isCloudStan || state.selectedStops.size > 0 || state.moment) score += 15;
+        if (state.noTruz || state.selectedTruzChars.size > 0 || Object.keys(state.truzSeriesCounts).length > 0) score += 15;
+        if (state.tmapWatchLater || state.selectedTmapEp) score += 15;
+        if (state.message) score += 10;
+        const pct = Math.max(15, Math.min(100, score));
+        document.getElementById('nav-progress-bar').style.width = `${pct}%`;
+        document.getElementById('nav-progress-text').textContent = `${pct}%`;
+      }
+
+      /* -------------------------------------------------------
+         8. POSTER DATA HELPER & VISUAL PREVIEW RENDERER
+      ------------------------------------------------------- */
+      function getSelectedStopsList() {
+        const list = [];
+        Object.values(TOUR_DATA).forEach(cat => {
+          cat.groups.forEach(g => {
+            g.stops.forEach(s => {
+              if (state.selectedStops.has(s.id)) list.push(s.short);
+            });
+          });
+        });
+        if (state.customOffline) {
+          state.customOffline.split(/[、,，/]+/).map(s => s.trim()).filter(Boolean).forEach(c => list.push(c));
+        }
+        return list;
+      }
+
+      function getReportData() {
+        const favAlbum = ALBUMS.find(a => a.id === state.favAlbumId) || ALBUMS[0];
+        const biasText = state.isOT10
+          ? '全员团粉 OT10'
+          : (state.members.length ? state.members.map(m => m.split(' ')[0]).join(' · ') : 'TREASURE 全员');
+        const truzNames = TRUZ_CHARS.filter(c => state.selectedTruzChars.has(c.id)).map(c => c.name);
+        const truzSeriesEntries = TRUZ_SERIES
+          .map(name => ({ name, qty: state.truzSeriesCounts[name] || 0 }))
+          .filter(item => item.qty > 0);
+        const truzTotalQty = truzSeriesEntries.reduce((sum, item) => sum + item.qty, 0);
+        const luckPersona = LUCK_PERSONAS.find(p => p.id === state.luckPersonaId) || LUCK_PERSONAS[0];
+        const tmapFav = TMAP_EPISODES.find(item => item.ep === state.selectedTmapEp) || TMAP_EPISODES[0];
+
+        return {
+          archiveNo: state.archiveNo,
+          nickname: state.nickname || '闪耀的 TEUME',
+          stanYear: state.stanYear,
+          biasText,
+          personas: state.personas.length ? state.personas : ['TEUME'],
+          favAlbum,
+          topSong: (state.isCustomSong && state.customSongText) ? state.customSongText : (state.topSong || 'SHOCK'),
+          albumCount: state.albumCount,
+          isCloudStan: state.isCloudStan,
+          stops: getSelectedStopsList(),
+          moment: state.moment || (state.isCloudStan
+            ? '隔着屏幕也一起见证了 2026 的每一次闪耀舞台与大赏时刻。'
+            : '在蓝色海洋里跟着 TREASURE 一起尖叫蹦迪的瞬间，永远不会忘记。'),
+          noTruz: state.noTruz,
+          truzNames,
+          truzSeriesEntries,
+          truzTotalQty,
+          truzNote: state.truzNote,
+          tmapWatchLater: state.tmapWatchLater,
+          tmapFav,
+          contents: Array.from(state.selectedContents),
+          happyMoment: state.happyMoment,
+          luckPersona,
+          bestMerch: state.bestMerch,
+          message: state.message || '2027 也要在更大的蓝色海洋里见面！'
+        };
+      }
+
+      const posterSection = document.getElementById('poster-section');
+      const posterCard = document.getElementById('poster-card');
+      const posterTearEdge = document.getElementById('poster-tear-edge');
+      const printerMachine = document.getElementById('printer-machine');
+      const printerLed = document.getElementById('printer-led');
+      const printerLcdText = document.getElementById('printer-lcd-text');
+      const printerLcdPct = document.getElementById('printer-lcd-pct');
+      const paperSheet = document.getElementById('paper-sheet');
+      let printTimer = null;
+
+      function renderPosterPreview() {
+        const d = getReportData();
+        const isDark = state.posterTheme === 'dark';
+
+        posterTearEdge.className = isDark ? 'tear-edge-dark' : 'tear-edge-light';
+        posterCard.className = `w-full rounded-b-[26px] overflow-hidden transition-colors duration-300 shadow-[0_28px_64px_rgba(0,0,0,0.14)] ${
+          isDark
+            ? 'bg-[#111113] text-white border-x border-b border-white/10 poster-dot-bg-dark'
+            : 'bg-white text-[#1D1D1F] border-x border-b border-black/[0.08] poster-dot-bg-light'
+        }`;
+
+        const borderCls = isDark ? 'border-white/12' : 'border-black/[0.08]';
+        const subCls = isDark ? 'text-white/55' : 'text-[#6E6E73]';
+        const chipCls = isDark ? 'bg-white/10 text-white/90 border border-white/10' : 'bg-white text-[#1D1D1F] border border-black/[0.07]';
+        const boxCls = isDark ? 'bg-[#18181C]/90 border-white/10' : 'bg-[#F7F7F9]/90 border-black/[0.06]';
+        const accentCls = isDark ? 'text-[#5AC8FA]' : 'text-sapphire';
+        const waveBars = [14, 24, 18, 30, 22, 12, 28, 20, 15, 26, 16, 22, 12, 19];
+
+        const stopsHtml = d.isCloudStan
+          ? `<div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl ${chipCls} text-xs font-medium">☁️ 2026 云端守望者 · 屏幕前永不缺席的应援光海</div>`
+          : (d.stops.length
+              ? `<div class="flex flex-wrap gap-1.5">${d.stops.map(s => `<span class="px-2.5 py-1 rounded-lg ${chipCls} text-[11px] font-medium tracking-tight">✈ ${s}</span>`).join('')}</div>`
+              : `<div class="text-xs ${subCls}">2026 蓝海待解锁中 · 2027 现场见</div>`);
+
+        const tmapHtml = d.tmapWatchLater
+          ? `<div class="text-xs ${subCls}">🎬 2026 待补档宝藏清单 · 准备假期一口气刷完</div>`
+          : `
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-sapphire text-white text-[10px] font-bold">${d.tmapFav.ep}</span>
+              <span class="text-[11px] font-mono ${subCls}">${d.tmapFav.date}</span>
+            </div>
+            <div class="text-sm font-bold mt-2">${d.tmapFav.zh}</div>
+            <div class="text-[10px] ${subCls} mt-0.5 tracking-wide truncate">${d.tmapFav.en}</div>
+          `;
+
+        const truzHtml = d.noTruz
+          ? `<div class="text-xs ${subCls}">🧸 2026 云吸盒孙 · 心动收藏中</div>`
+          : `
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
+              <span class="font-semibold">${d.truzNames.length ? d.truzNames.join(' / ') : 'TRUZ 家族'}</span>
+              <span class="font-semibold ${accentCls} tabular-nums">已收集 ${d.truzSeriesEntries.length}/9 系列 · 总计 ${d.truzTotalQty} 件/只</span>
+            </div>
+            ${d.truzSeriesEntries.length
+              ? `<div class="flex flex-wrap gap-1.5">${d.truzSeriesEntries.map(s => `<span class="px-2.5 py-0.5 rounded-full ${chipCls} text-[10px] font-medium">${s.name} <strong class="${accentCls}">×${s.qty}</strong></span>`).join('')}</div>`
+              : `<div class="text-[11px] ${subCls}">暂未勾选具体系列</div>`}
+            ${d.truzNote ? `<div class="mt-2 text-[11px] ${subCls}">“${d.truzNote}”</div>` : ''}
+          `;
+
+        posterCard.innerHTML = `
+          <div class="holo-ribbon"></div>
+
+          <div class="px-6 sm:px-8 pt-6 pb-5 border-b ${borderCls} flex items-start justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full ${isDark ? 'bg-white text-obsidian' : 'bg-obsidian text-white'} text-[10px]">✦</span>
+                <span class="text-[10px] font-bold tracking-[0.2em] uppercase ${subCls}">TEUME*TREASURE // 2026 ANNUAL ARCHIVE</span>
+              </div>
+              <div class="text-2xl sm:text-3xl font-bold tracking-tight mt-2">${d.nickname}</div>
+              <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full ${chipCls} text-[10px] font-semibold">${d.stanYear}</span>
+                <span class="px-2.5 py-0.5 rounded-full ${chipCls} text-[10px] font-semibold">BIAS: ${d.biasText}</span>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-[10px] font-mono font-semibold ${accentCls}">${d.archiveNo}</div>
+              <div class="mt-1 text-[10px] ${subCls}">ISSUED 2026.12.25</div>
+              <div class="mt-2 flex flex-wrap justify-end gap-1 max-w-[160px]">
+                ${d.personas.slice(0, 2).map(p => `<span class="px-2 py-0.5 rounded-full ${chipCls} text-[9px] font-medium">#${p}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 sm:px-8 py-5 border-b ${borderCls}">
+            <div class="p-4 sm:p-5 rounded-2xl border ${boxCls} flex flex-col sm:flex-row sm:items-center gap-5">
+              <div class="flex items-center gap-4">
+                <div class="relative w-[96px] h-[78px] shrink-0">
+                  <div class="mini-cd" style="width:60px;height:60px;right:0;"></div>
+                  <div class="mini-sleeve" style="width:78px;height:78px;border-radius:8px;">
+                    <img data-album-img="${d.favAlbum.id}" src="${d.favAlbum.coverUrl}" alt="${d.favAlbum.title}" />
+                  </div>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[10px] font-semibold tracking-wider uppercase ${subCls}">01 · 2026 SOUNDTRACK & ALBUM</div>
+                  <div class="text-lg font-bold tracking-tight mt-0.5 truncate">${d.topSong}</div>
+                  <div class="text-xs ${subCls} mt-0.5 truncate">最爱专辑：《${d.favAlbum.title}》 · 实体 ${d.albumCount} 张</div>
+                </div>
+              </div>
+              <div class="sm:ml-auto flex items-end gap-[3px] h-8 opacity-75">
+                ${waveBars.map((h, i) => `<span class="w-[3px] rounded-full ${i % 3 === 0 ? (isDark ? 'bg-[#5AC8FA]' : 'bg-sapphire') : (isDark ? 'bg-white/35' : 'bg-black/25')}" style="height:${h}px"></span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 sm:px-8 py-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+              <div class="sm:col-span-6 p-4 rounded-2xl border ${boxCls}">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[10px] font-semibold tracking-wider uppercase ${subCls}">02 · 年度最爱 TREASURE MAP</span>
+                  <span class="text-[10px] font-mono ${accentCls}">2026</span>
+                </div>
+                ${tmapHtml}
+              </div>
+
+              <div class="sm:col-span-6 p-4 rounded-2xl border ${boxCls} flex flex-col justify-between">
+                <div>
+                  <div class="text-[10px] font-semibold tracking-wider uppercase ${subCls} mb-2">03 · 拆专手气 & 物料人设</div>
+                  <div class="text-sm font-bold">${d.luckPersona.icon} ${d.luckPersona.title}</div>
+                  <div class="text-[11px] ${subCls} mt-0.5">${d.luckPersona.desc}</div>
+                </div>
+                <div class="mt-2.5 pt-2 border-t ${borderCls}">
+                  ${d.bestMerch
+                    ? `<div class="text-[11px] font-semibold ${accentCls} truncate">🏆 ${d.bestMerch}</div>`
+                    : `<div class="text-[10px] ${subCls} truncate">最爱物料：${(d.contents[0] || '回归舞台 & 练习室直拍')}</div>`}
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl border ${boxCls}">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-[10px] font-semibold tracking-wider uppercase ${subCls}">04 · 2026 线下巡演与舞台足迹</span>
+                <span class="text-[10px] font-mono font-semibold ${accentCls}">${d.isCloudStan ? 'CLOUD PASS' : `${d.stops.length} STOPS`}</span>
+              </div>
+              ${stopsHtml}
+              <div class="mt-3 pt-2.5 border-t ${borderCls} text-xs leading-relaxed">
+                <span class="${subCls} mr-1">[${d.isCloudStan ? '心动瞬间' : '线下记忆'}]</span>“${d.moment}”
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl border ${boxCls}">
+              <div class="text-[10px] font-semibold tracking-wider uppercase ${subCls} mb-2">05 · 2026 盒孙（TRUZ）收藏柜</div>
+              ${truzHtml}
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div class="flex-1">
+                <div class="text-[10px] font-semibold tracking-wider uppercase ${subCls} mb-1">TO TREASURE & 2027</div>
+                <p class="text-sm font-semibold leading-relaxed">“${d.message}”</p>
+                ${d.happyMoment ? `<p class="text-[11px] ${subCls} mt-1">✦ 2026 最快乐时刻：${d.happyMoment}</p>` : ''}
+              </div>
+              <div class="flex items-center gap-3 shrink-0 self-end">
+                <div class="verified-stamp ${accentCls}">
+                  <span class="text-[8px] font-bold tracking-widest">VERIFIED</span>
+                  <span class="text-[11px] font-extrabold leading-none my-0.5">TEUME</span>
+                  <span class="text-[8px] font-mono">2026</span>
+                </div>
+                <div class="flex flex-col items-end">
+                  <div class="swiss-barcode"></div>
+                  <span class="text-[9px] font-mono ${subCls} mt-1">2026.12.25</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function runPrinterAnimation() {
+        clearInterval(printTimer);
+        renderPosterPreview();
+        posterSection.classList.remove('hidden');
+
+        paperSheet.classList.remove('ejected');
+        paperSheet.classList.add('instant-reset');
+        void paperSheet.offsetWidth;
+
+        posterSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        printerMachine.classList.add('printing');
+        printerLed.classList.add('busy');
+        printerLcdText.textContent = 'FEEDING PAPER...';
+        printerLcdPct.textContent = '0%';
+
+        let pct = 0;
+        setTimeout(() => {
+          paperSheet.classList.remove('instant-reset');
+          paperSheet.classList.add('ejected');
+          printerLcdText.textContent = 'PRINTING ARCHIVE...';
+
+          printTimer = setInterval(() => {
+            pct += Math.floor(4 + Math.random() * 6);
+            if (pct >= 100) {
+              pct = 100;
+              clearInterval(printTimer);
+              printerMachine.classList.remove('printing');
+              printerLed.classList.remove('busy');
+              printerLcdText.textContent = 'COMPLETE · TEAR OR SAVE';
+              printerLcdPct.textContent = '100%';
+            } else {
+              printerLcdPct.textContent = `${pct}%`;
+            }
+          }, 115);
+        }, 260);
+      }
+
+      document.getElementById('generate-report-btn').addEventListener('click', runPrinterAnimation);
+      document.getElementById('quick-generate-btn').addEventListener('click', runPrinterAnimation);
+      document.getElementById('reprint-btn').addEventListener('click', runPrinterAnimation);
+      document.getElementById('back-to-edit-btn').addEventListener('click', () => {
+        document.getElementById('form-start').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      const themeLightBtn = document.getElementById('theme-light-btn');
+      const themeDarkBtn = document.getElementById('theme-dark-btn');
+
+      function setPosterTheme(theme) {
+        state.posterTheme = theme;
+        themeLightBtn.className = theme === 'light'
+          ? 'px-3 py-1 rounded-full text-[11px] font-medium bg-obsidian text-white transition-colors'
+          : 'px-3 py-1 rounded-full text-[11px] font-medium text-muted hover:text-ink transition-colors';
+        themeDarkBtn.className = theme === 'dark'
+          ? 'px-3 py-1 rounded-full text-[11px] font-medium bg-obsidian text-white transition-colors'
+          : 'px-3 py-1 rounded-full text-[11px] font-medium text-muted hover:text-ink transition-colors';
+        renderPosterPreview();
+      }
+
+      themeLightBtn.addEventListener('click', () => setPosterTheme('light'));
+      themeDarkBtn.addEventListener('click', () => setPosterTheme('dark'));
+
+      /* -------------------------------------------------------
+         9. NATIVE HIGH-RES HTML5 CANVAS PNG POSTER EXPORTER
+      ------------------------------------------------------- */
+      function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+        const chars = Array.from(text);
+        let line = '';
+        let lines = [];
+        for (let i = 0; i < chars.length; i++) {
+          const test = line + chars[i];
+          if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+            lines.push(line);
+            line = chars[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        if (maxLines && lines.length > maxLines) {
+          lines = lines.slice(0, maxLines);
+          lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…';
+        }
+        lines.forEach((l, idx) => ctx.fillText(l, x, y + idx * lineHeight));
+        return y + lines.length * lineHeight;
+      }
+
+      function drawRoundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        ctx.closePath();
+      }
+
+      async function exportPosterPng() {
+        const d = getReportData();
+        const isDark = state.posterTheme === 'dark';
+
+        const W = 1080;
+        const H = 1920;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        const bg = isDark ? '#111113' : '#FFFFFF';
+        const surface = isDark ? '#1B1B1F' : '#F5F5F7';
+        const ink = isDark ? '#FFFFFF' : '#1D1D1F';
+        const muted = isDark ? 'rgba(255,255,255,0.58)' : '#6E6E73';
+        const lineCol = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)';
+        const accent = isDark ? '#5AC8FA' : '#0071E3';
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = isDark ? 'rgba(255,255,255,0.045)' : 'rgba(0,0,0,0.035)';
+        for (let dx = 24; dx < W; dx += 28) {
+          for (let dy = 24; dy < H; dy += 28) {
+            ctx.fillRect(dx, dy, 2, 2);
+          }
+        }
+
+        const holo = ctx.createLinearGradient(0, 0, W, 0);
+        holo.addColorStop(0, '#0071E3');
+        holo.addColorStop(0.25, '#38BDF8');
+        holo.addColorStop(0.5, '#A855F7');
+        holo.addColorStop(0.75, '#EC4899');
+        holo.addColorStop(1, '#F59E0B');
+        ctx.fillStyle = holo;
+        ctx.fillRect(0, 0, W, 14);
+
+        const pad = 72;
+        let y = 84;
+
+        ctx.fillStyle = muted;
+        ctx.font = '700 17px "Inter Tight", "Noto Sans SC", sans-serif';
+        ctx.fillText('✦  TEUME*TREASURE // 2026 ANNUAL ARCHIVE', pad, y);
+
+        ctx.fillStyle = accent;
+        ctx.textAlign = 'right';
+        ctx.font = '600 18px ui-monospace, monospace';
+        ctx.fillText(d.archiveNo, W - pad, y);
+        ctx.textAlign = 'left';
+
+        y += 56;
+        ctx.fillStyle = ink;
+        ctx.font = '700 54px "Inter Tight", "Noto Sans SC", sans-serif';
+        ctx.fillText(d.nickname, pad, y);
+
+        y += 38;
+        ctx.fillStyle = muted;
+        ctx.font = '600 20px "Inter Tight", "Noto Sans SC", sans-serif';
+        ctx.fillText(`${d.stanYear}   ·   BIAS: ${d.biasText}`, pad, y);
+
+        y += 32;
+        ctx.strokeStyle = lineCol;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke();
+
+        // 01: Music & Physical Album Box
+        y += 32;
+        const boxH = 196;
+        ctx.fillStyle = surface;
+        drawRoundRect(ctx, pad, y, W - pad * 2, boxH, 26);
+        ctx.fill();
+
+        const img = new Image();
+        img.src = d.favAlbum.coverUrl;
+        await new Promise(res => { img.onload = res; img.onerror = res; });
+
+        const cdCx = pad + 166;
+        const cdCy = y + boxH / 2;
+        const cdGrad = ctx.createConicGradient(0, cdCx, cdCy);
+        cdGrad.addColorStop(0, '#e4e7ec');
+        cdGrad.addColorStop(0.25, '#c4f1ff');
+        cdGrad.addColorStop(0.5, '#f8d5ff');
+        cdGrad.addColorStop(0.75, '#d2ffe6');
+        cdGrad.addColorStop(1, '#e4e7ec');
+        ctx.fillStyle = cdGrad;
+        ctx.beginPath(); ctx.arc(cdCx, cdCy, 62, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = surface;
+        ctx.beginPath(); ctx.arc(cdCx, cdCy, 16, 0, Math.PI * 2); ctx.fill();
+
+        ctx.save();
+        drawRoundRect(ctx, pad + 32, y + 28, 140, 140, 14);
+        ctx.clip();
+        ctx.drawImage(img, pad + 32, y + 28, 140, 140);
+        ctx.restore();
+
+        const tx = pad + 256;
+        ctx.fillStyle = muted;
+        ctx.font = '600 16px "Inter Tight", "Noto Sans SC", sans-serif';
+        ctx.fillText('01 · 2026 SOUNDTRACK & ALBUM', tx, y + 58);
+        ctx.fillStyle = ink;
+        ctx.font = '700 36px "Inter Tight", "Noto Sans SC", sans-serif';
+        ctx.fillText(d.topSong, tx, y + 106);
+        ctx.fillStyle = muted;
+        ctx.font = '500 20px "Inter Tight", "Noto Sans SC", sans-serif';
+        ctx.fillText(`最爱专辑：《${d.favAlbum.title}》 · 实体 ${d.albumCount} 张`, tx, y + 148);
+
+        const bars = [20, 38, 28, 48, 34, 18, 44, 30, 22, 40];
+        bars.forEach((bh, i) => {
+          ctx.fillStyle = i % 3 === 0 ? accent : (isDark ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.2)');
+          drawRoundRect(ctx, W - pad - 140 + i * 11, y + 124 - bh, 5, bh, 3);
+          ctx.fill();
+        });
+
+        // 02: TREASURE MAP + 03: Persona Row
+        y += boxH + 28;
+        const colW = (W - pad * 2 - 22) / 2;
+        const rowH = 220;
+
+        ctx.fillStyle = surface;
+        drawRoundRect(ctx, pad, y, colW, rowH, 24);
+        ctx.fill();
+        ctx.fillStyle = muted;
+        ctx.font = '600 16px "Inter Tight", "Noto Sans SC", sans-serif';
+        ctx.fillText('02 · 年度最爱 TREASURE MAP', pad + 26, y + 40);
+
+        if (d.tmapWatchLater) {
+          ctx.fillStyle = ink;
+          ctx.font = '600 21px "Inter Tight", "Noto Sans SC", sans-serif';
+          ctx.fillText('🎬 2026 待补档宝藏清单', pad + 26, y + 100);
+        } else {
+          ctx.fillStyle = accent;
+          ctx.font = '700 19px ui-monospace, monospace';
+          ctx.fillText(`${d.tmapFav.ep}  ·  ${d.tmapFav.date}`, pad + 26, y + 84);
+          ctx.fillStyle = ink;
+          ctx.font = '700 26px "Inter Tight", "Noto Sans SC", sans-serif';
+          wrapText(ctx, d.tmapFav.zh, pad + 26, y + 126, colW - 52, 34, 2);
+          ctx.fillStyle = muted;
+          ctx.font = '500 15px "Inter Tight", sans-serif';
+          wrapText(ctx, d.tmapFav.en, pad + 26, y + 178, colW - 52, 22, 1);
+        }
+
+        const rx2 = pad + colW + 22;
+        ctx.fillStyle = surface;
+        drawRoundRect(ctx, rx2, y, colW, rowH, 24);
+        ctx.fill();
+        ctx.fillStyle = muted;
+        ctx.font = '600 16px "Inter Tight", "Noto Sans SC", sans-serif';
+        ctx.fillText('03 · 拆专手气 & 物料人设', rx2 + 26, y + 40);
+        ctx.fillStyle = ink;
+        ctx.font = '700 23px "Inter Tight", "Noto Sans SC", sans-serif';
+        wrapText(ctx, `${d.luckPersona.icon} ${d.luckPersona.title}`, rx2 + 26, y + 86, colW - 52, 32, 2);
+        ctx.fillStyle = muted;
+        ctx.font = '500 17px "Inter Tight", "Noto Sans SC", sans-serif';
+        ctx.fillText(d.luckPersona.desc, rx2 + 26, y + 144);
+        if (d.bestMerch) {
+          ctx.fillStyle = accent;
+          ctx.font = '600 17px "Inter Tight", "Noto Sans SC", sans-serif';
+          wrapText(ctx, `🏆 ${d.bestMerch}`, rx2 + 26, y + 186, colW - 52, 24, 1);
+        }
+
+        // 04: Offline Footprints Box
+        y += rowH + 28;
+        const offH = 250;
+        ctx.fillStyle = surface;
+        drawRoundRect(ctx, pad, y, W - pad * 2, offH, 24);
+        ctx.fill();
+        ctx.fillStyle = muted;
+        ctx.font = '600 16px "Inter Tight", "Noto Sans SC", sans-serif';
+        ctx.fillText('04 · 2026 线下巡演与舞台足迹', pad + 26, y + 40);
+        ctx.fillStyle = accent;
+        ctx.textAlign = 'right';
+        ctx.fillText(d.isCloudStan ? 'CLOUD PASS' : `${d.stops.length} STOPS UNLOCKED`, W - pad - 26, y + 40);
+        ctx.textAlign = 'left';
+
+        ctx.fillStyle = ink;
+        ctx.font = '600 20px "Inter Tight", "Noto Sans SC", sans-serif';
+        const stopsLine = d.isCloudStan
+          ? '☁️ 2026 云端守望者 · 屏幕前全程应援'
+          : (d.stops.length ? d.stops.slice(0, 8).map(s => `✈ ${s}`).join('   ') : '2026 蓝海待解锁中 · 2027 现场见');
+        wrapText(ctx, stopsLine, pad + 26, y + 84, W - pad * 2 - 52, 32, 2);
+
+        ctx.fillStyle = muted;
+        ctx.font = '500 19px "Inter Tight", "Noto Sans SC", sans-serif';
+        wrapText(ctx, `“${d.moment}”`, pad + 26, y + 174, W - pad * 2 - 52, 28, 2);
+
+        // 05: TRUZ Cabinet Box
+        y += offH + 28;
+        const truzH = 224;
+        ctx.fillStyle = surface;
+        drawRoundRect(ctx, pad, y, W - pad * 2, truzH, 24);
+        ctx.fill();
+        ctx.fillStyle = muted;
+        ctx.font = '600 16px "Inter Tight", "Noto Sans SC", sans-serif';
+        ctx.fillText('05 · 2026 盒孙（TRUZ）收藏柜', pad + 26, y + 40);
+        if (!d.noTruz) {
+          ctx.fillStyle = accent;
+          ctx.textAlign = 'right';
+          ctx.fillText(`收集 ${d.truzSeriesEntries.length}/9 系列  ·  总计 ${d.truzTotalQty} 件/只`, W - pad - 26, y + 40);
+          ctx.textAlign = 'left';
+        }
+        ctx.fillStyle = ink;
+        ctx.font = '600 22px "Inter Tight", "Noto Sans SC", sans-serif';
+        if (d.noTruz) {
+          ctx.fillText('🧸 2026 云吸盒孙 · 心动收藏中', pad + 26, y + 92);
+        } else {
+          ctx.fillText(d.truzNames.length ? d.truzNames.join(' / ') : 'TRUZ 家族', pad + 26, y + 88);
+          if (d.truzSeriesEntries.length) {
+            ctx.fillStyle = muted;
+            ctx.font = '500 18px "Inter Tight", "Noto Sans SC", sans-serif';
+            const seriesText = d.truzSeriesEntries.map(s => `${s.name}×${s.qty}`).join('  ·  ');
+            wrapText(ctx, seriesText, pad + 26, y + 128, W - pad * 2 - 52, 28, 3);
+          }
+        }
+
+        // Closing Message + Verified Stamp + Barcode
+        y += truzH + 56;
+        ctx.strokeStyle = lineCol;
+        ctx.beginPath(); ctx.moveTo(pad, y - 24); ctx.lineTo(W - pad, y - 24); ctx.stroke();
+
+        ctx.fillStyle = muted;
+        ctx.font = '600 16px "Inter Tight", "Noto Sans SC", sans-serif';
+        ctx.fillText('TO TREASURE & 2027', pad, y + 12);
+
+        ctx.fillStyle = ink;
+        ctx.font = '600 26px "Inter Tight", "Noto Sans SC", sans-serif';
+        wrapText(ctx, `“${d.message}”`, pad, y + 54, W - pad * 2 - 260, 38, 3);
+
+        const stCx = W - pad - 180;
+        const stCy = y + 72;
+        ctx.save();
+        ctx.translate(stCx, stCy);
+        ctx.rotate(-0.18);
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 3;
+        ctx.setLineDash([7, 5]);
+        ctx.beginPath(); ctx.arc(0, 0, 52, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = accent;
+        ctx.textAlign = 'center';
+        ctx.font = '700 11px "Inter Tight", sans-serif';
+        ctx.fillText('VERIFIED', 0, -16);
+        ctx.font = '800 18px "Inter Tight", sans-serif';
+        ctx.fillText('TEUME', 0, 6);
+        ctx.font = '600 12px ui-monospace, monospace';
+        ctx.fillText('2026', 0, 24);
+        ctx.restore();
+
+        ctx.fillStyle = ink;
+        let bx = W - pad - 104;
+        [2,2,4,2,3,5,2,3,2,4,2,2,5,2].forEach((bw, idx) => {
+          if (idx % 2 === 0) ctx.fillRect(bx, y + 48, bw * 2, 34);
+          bx += bw * 2 + 3;
+        });
+        ctx.fillStyle = muted;
+        ctx.textAlign = 'right';
+        ctx.font = '600 14px ui-monospace, monospace';
+        ctx.fillText('2026.12.25', W - pad, y + 104);
+        ctx.textAlign = 'left';
+
+        const link = document.createElement('a');
+        link.download = `TEUME_Treasure_2026_Report_${d.nickname}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('高清 PNG 年度报告已开始下载');
+      }
+
+      document.getElementById('download-png-btn').addEventListener('click', exportPosterPng);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAlbumModal();
+          uploadModal.classList.remove('open');
+        }
+      });
+
+      /* -------------------------------------------------------
+         10. INITIALIZE APP ON LOAD
+      ------------------------------------------------------- */
+      window.addEventListener('load', () => {
+        buildVortexStage();
+        renderMembers();
+        renderPersonas();
+        renderAlbumSelector();
+        renderSongPills();
+        renderTourPanel();
+        updateOfflineCounts();
+        renderTruzChars();
+        renderTruzSeries();
+        renderContentChips();
+        renderLuckPersonas();
+        renderTmapGrid();
+        updateProgress();
+        requestAnimationFrame(animateVortex);
+      });
+    })();
+  </script>
+</body>
+</html>
